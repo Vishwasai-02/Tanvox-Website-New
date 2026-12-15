@@ -5,3 +5,7 @@
 .tanvox-products-product-detail-hero tanvox-module-hero {
   --tanvox-lead: 2.5rem;
 }
+
+.tanvox-pg-lead {
+  margin-top: 0px;
+}
