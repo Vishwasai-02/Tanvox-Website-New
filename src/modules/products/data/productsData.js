@@ -8,7 +8,7 @@
 export const PRODUCTS = [
   {
     slug: 'rennto',
-    name: 'Rennto',
+    name: 'RennTO',
     image: '/assets/Products/Rennto.jpeg',
     line: 'Smart rental management for owners and tenants.',
     searchTitle: 'Rennto: rental and PG management software | Tanvox',
