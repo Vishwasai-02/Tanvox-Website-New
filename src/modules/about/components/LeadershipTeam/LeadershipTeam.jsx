@@ -31,9 +31,6 @@ export function LeadershipTeam() {
               The people <em className="tanvox-about-leadership-team-serif">behind the work.</em>
             </h2>
           </div>
-          <p className="tanvox-about-leadership-team-team-note tanvox-about-leadership-team-reveal">
-            Names and photos are placeholders. Replace them with your team.
-          </p>
         </div>
 
         <div className="tanvox-about-leadership-team-team-grid">
@@ -42,9 +39,21 @@ export function LeadershipTeam() {
               <div className="tanvox-about-leadership-team-member-photo" style={{ '--a': member.accent }}>
                 <span>{member.initials}</span>
               </div>
+              {member.linkedin && (
+                <a
+                  className="tanvox-about-leadership-team-member-social"
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${member.name} on LinkedIn`}
+                >
+                  in
+                </a>
+              )}
               <div className="tanvox-about-leadership-team-member-info">
                 <b>{member.name}</b>
-                <span>{member.role}</span>
+                <span className="tanvox-about-leadership-team-member-role">{member.role}</span>
+                {member.bio && <p className="tanvox-about-leadership-team-member-bio">{member.bio}</p>}
               </div>
             </article>
           ))}
