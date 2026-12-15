@@ -36,7 +36,11 @@
 }
 
 .tanvox-careers-apply-heading .accent {
-  color: var(--red);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--red-2);
 }
 
 .tanvox-careers-apply-lead {

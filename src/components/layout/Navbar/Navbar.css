@@ -204,7 +204,7 @@
   gap: 16px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .tanvox-layout-navbar-menu-links small {

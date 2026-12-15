@@ -375,3 +375,7 @@
     min-width: 0;
   }
 }
+
+.tanvox-pg-section {
+    padding: clamp(60px, 8vw, 10px) 0;
+}

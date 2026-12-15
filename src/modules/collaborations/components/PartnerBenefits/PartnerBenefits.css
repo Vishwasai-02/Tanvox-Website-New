@@ -1,3 +1,393 @@
+/* Two columns: benefits (text) on the left at 40%, the card (image) on the right at 60%.
+   The header reveal comes from useSectionReveal (.tanvox-pg-head). The card and rows are animated in PartnerBenefits.jsx. */
+
 .tanvox-collaborations-partner-benefits {
   position: relative;
+}
+
+.tvx-benefits-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 72px;
+  align-items: start;
+}
+
+/* Card on the left (60%), benefits on the right (40%) */
+.tvx-benefits-visual {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.tvx-benefits-content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* ---------- Left (40%): benefit rows ---------- */
+.tvx-benefits-content .tanvox-pg-head {
+  margin-bottom: 36px;
+}
+
+.tvx-benefit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.tvx-benefit-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.tvx-benefit-btn {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 20px 16px 20px 18px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.4s var(--ease);
+}
+
+/* Red edge marks the selected row */
+.tvx-benefit-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--red);
+  transform: scaleY(0);
+  transition: transform 0.1s var(--ease);
+}
+
+.tvx-benefit-btn:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.025), transparent);
+}
+
+.tvx-benefit-btn.is-active {
+  background: linear-gradient(90deg, rgba(227, 38, 59, 0.07), transparent);
+}
+
+.tvx-benefit-btn.is-active::before {
+  transform: scaleY(1);
+}
+
+.tvx-benefit-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+.tvx-benefit-num {
+  flex-shrink: 0;
+  padding-top: 4px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition: color 0.4s var(--ease);
+}
+
+.tvx-benefit-btn.is-active .tvx-benefit-num {
+  color: var(--red-2);
+}
+
+.tvx-benefit-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tvx-benefit-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  transition: color 0.4s var(--ease);
+}
+
+.tvx-benefit-btn:not(.is-active) .tvx-benefit-title {
+  color: #c4c9d4;
+}
+
+.tvx-benefit-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- Right (60%): one card ---------- */
+.tvx-benefits-visual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* The stage fills the 60% column, so the card can use it */
+.tvx-card-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* The card is the only element that floats; the stage handles the entrance */
+.tvx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 540px;
+  width: 100%;
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 14px 14px 22px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-color: var(--surface-2);
+  border-radius: 22px;
+  animation: tvx-float 6s ease-in-out infinite;
+}
+
+.tvx-card-media {
+  position: relative;
+  flex-shrink: 0;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.tvx-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: tvx-img-in 0.8s var(--ease) both;
+}
+
+.tvx-card-media.is-placeholder {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(227, 38, 59, 0.18), transparent 60%),
+    linear-gradient(135deg, var(--surface-2), var(--surface));
+}
+
+/* Fades the bottom of the image so the line and the edge read clearly */
+.tvx-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(11, 13, 20, 0.85) 100%);
+}
+
+/* Zigzag over the bottom-left of the image, redrawn on each change */
+.tvx-card-zig {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  bottom: 14px;
+  width: 150px;
+  height: 70px;
+  overflow: visible;
+  fill: none;
+  stroke: url(#tvx-zig-grad);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: tvx-draw 1s var(--ease) 0.2s forwards;
+}
+
+.tvx-card-title {
+  margin-top: 24px;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  background: linear-gradient(90deg, #7c8dff, #c084fc, #f5b7ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tvx-rise 0.6s var(--ease) both;
+}
+
+.tvx-card-desc {
+  margin: 12px 18px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  animation: tvx-rise 0.6s var(--ease) 0.15s both;
+}
+
+/* Mirrored title at the foot of the card, as in the reference */
+.tvx-card-mirror {
+  margin-top: auto;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  background: linear-gradient(90deg, #7c8dff, #c084fc, #f5b7ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: rotate(180deg);
+  opacity: 0.4;
+  animation: tvx-fade 0.6s var(--ease) both;
+}
+
+.tvx-card-side {
+  position: absolute;
+  top: 50%;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tvx-card-side--left {
+  left: 4px;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+}
+
+.tvx-card-side--right {
+  right: 4px;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: right center;
+}
+
+@keyframes tvx-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes tvx-img-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tvx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Opacity only, because the mirrored title already has a rotate transform */
+@keyframes tvx-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes tvx-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Responsive: stack on tablet and phone, card first ---------- */
+@media (max-width: 900px) {
+  .tvx-benefits-layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .tvx-benefits-visual,
+  .tvx-benefits-content {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .tvx-benefits-visual {
+    grid-row: auto;
+    order: -1;
+  }
+
+  /* The card was a fixed 540px, which clipped longer descriptions on narrow screens */
+  .tvx-card {
+    height: auto;
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tvx-benefits-layout {
+    gap: 40px;
+  }
+
+  .tvx-card-media {
+    height: 190px;
+  }
+
+  .tvx-card-title {
+    font-size: 17px;
+  }
+
+  .tvx-benefit-btn {
+    padding: 16px 8px 16px 14px;
+    gap: 14px;
+  }
+
+  .tvx-benefit-title {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Reduced motion: keep the layout and content, stop every loop and entrance ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tvx-card,
+  .tvx-card-media img,
+  .tvx-card-zig,
+  .tvx-card-title,
+  .tvx-card-desc,
+  .tvx-card-mirror {
+    animation: none;
+  }
+
+  .tvx-card-zig {
+    stroke-dashoffset: 0;
+  }
+
+  .tvx-card-mirror {
+    opacity: 0.4;
+  }
+
+  .tvx-benefit-btn,
+  .tvx-benefit-btn::before,
+  .tvx-benefit-num,
+  .tvx-benefit-title {
+    transition: none;
+  }
 }

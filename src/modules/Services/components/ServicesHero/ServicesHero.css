@@ -3,6 +3,7 @@
   display: flex;
   align-items: center;
   min-height: 100vh;
+  min-height: 100svh; /* phones: ignores the address bar, so the hero is not taller than the visible screen */
   overflow: hidden;
   background-color: #06080b;
   background-image:
@@ -11,21 +12,20 @@
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
-  margin:auto;
 }
 
-/* Keeps the text above the background */
+/* Keeps the text above the background and centers it in the flex row */
 .tanvox-services-hero-container {
   position: relative;
   z-index: 1;
-}
-.tanvox-services-hero-container{
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--pad);
   text-align: center;
 }
 
+/* Not rendered in the current JSX. Delete this rule if you don't plan to use it. */
 .tanvox-services-hero-label {
   display: inline-block;
   margin-bottom: 25px;
@@ -37,7 +37,7 @@
 
 .tanvox-services-hero-container h1 {
   max-width: 950px;
-  margin:  auto;
+  margin: 0 auto;
   font-family: var(--font);
   font-size: clamp(44px, 7vw, 88px);
   font-weight: 700;
@@ -45,8 +45,13 @@
   letter-spacing: -3px;
 }
 
+/* Highlighted phrase: serif italic in red, matching the home services headings */
 .tanvox-services-hero-container h1 span {
-  color: var(--red);
+  color: var(--red-2);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .tanvox-services-hero-container p {
@@ -72,7 +77,26 @@
     background-position: 65% center;
   }
 
+  /* Scales with the screen so long words such as "Everything" never overflow a 320px phone */
   .tanvox-services-hero-container h1 {
+    font-size: clamp(34px, 9.5vw, 56px);
     letter-spacing: -1.5px;
+  }
+
+  .tanvox-services-hero-container p {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .tanvox-services-hero {
+    min-height: 460px;
+    padding: 110px var(--pad) 70px; /* clears the fixed navbar */
+  }
+
+  .tanvox-services-hero-container h1 {
+    letter-spacing: -1px;
   }
 }

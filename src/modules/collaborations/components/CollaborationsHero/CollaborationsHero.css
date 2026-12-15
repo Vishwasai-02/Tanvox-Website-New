@@ -1,3 +1,105 @@
+/* Plain dark hero, fixed at 400px, with centered text. No background image.
+   The top padding reserves room for the fixed header, so the eyebrow is never hidden under it. */
 .tanvox-collaborations-collaborations-hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  padding-top: 88px;
+  padding-left: var(--pad, 24px);
+  padding-right: var(--pad, 24px);
+  overflow: hidden;
+  background: #070a12;
+  text-align: center;
+}
+.tvx-hero-accent{
+  color: var(--red-2);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* PageHero's own section, scoped to this hero so other pages keep their spacing.
+   Its padding keeps the content and the divider line inside the space below the header. */
+.tanvox-collaborations-collaborations-hero > .tanvox-pg-hero {
+  margin-top: 0;
+  padding: 16px 0 24px;
+}
+
+/* Content column, centered in the hero */
+.tanvox-collaborations-collaborations-hero > * {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* Eyebrow: small, bold and widely spaced */
+.tanvox-collaborations-collaborations-hero .tanvox-pg-eyebrow {
+  margin-bottom: 14px;
+  color: var(--red);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+/* Headline: two centered lines that fit the 400px height */
+.tanvox-collaborations-collaborations-hero .tanvox-pg-h1 {
+  max-width: 960px;
+  margin: 0 auto;
+  font-size: clamp(40px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Highlighted word in the headline */
+.tanvox-collaborations-collaborations-hero .tvx-hero-accent {
+  color: var(--red);
+}
+
+/* Lead paragraph: one line on desktop */
+.tanvox-collaborations-collaborations-hero .tanvox-pg-lead {
+  max-width: 720px;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* Center the CTA buttons under the text */
+.tanvox-collaborations-collaborations-hero .tanvox-pg-actions {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+/* Tablet and phone: same 400px height, with tighter spacing so the content still fits */
+@media (max-width: 900px) {
+  .tanvox-collaborations-collaborations-hero {
+    padding-top: 72px;
+  }
+
+  .tanvox-collaborations-collaborations-hero > .tanvox-pg-hero {
+    padding: 12px 0 20px;
+  }
+
+  .tanvox-collaborations-collaborations-hero .tanvox-pg-h1 {
+    font-size: 40px;
+  }
+
+  .tanvox-collaborations-collaborations-hero .tanvox-pg-lead {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .tanvox-collaborations-collaborations-hero .tanvox-pg-actions {
+    margin-top: 20px;
+  }
 }
