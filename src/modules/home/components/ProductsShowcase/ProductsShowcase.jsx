@@ -23,7 +23,7 @@ export function ProductsShowcase() {
   const stageRef = useRef(null);
   const detailsRef = useRef(null);
   const activeIndexRef = useRef(0);
-  const selectRef = useRef(() => {});
+  const selectRef = useRef(() => { });
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProduct = SHOWCASE_PRODUCTS[activeIndex];
 
@@ -73,8 +73,8 @@ export function ProductsShowcase() {
     const autoplay = prefersReducedMotion
       ? null
       : gsap.delayedCall(2, () => {
-          selectRef.current((activeIndexRef.current + 1) % count);
-        }).repeat(-1);
+        selectRef.current((activeIndexRef.current + 1) % count);
+      }).repeat(-1);
     autoplay?.pause();
 
     const handleScroll = (direction) => {
@@ -108,7 +108,7 @@ export function ProductsShowcase() {
       visibilityTrigger.kill();
       autoplay?.kill();
       scrollCooldown?.kill();
-      selectRef.current = () => {};
+      selectRef.current = () => { };
     };
   }, []);
 
@@ -156,9 +156,7 @@ export function ProductsShowcase() {
                 </li>
               ))}
             </ul>
-            <p className="tanvox-home-products-showcase-hint" aria-hidden="true">
-              Scroll over the products or select a card
-            </p>
+
           </div>
 
           <article className="tanvox-home-products-showcase-details" ref={detailsRef}>

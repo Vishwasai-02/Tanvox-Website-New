@@ -1,3 +1,7 @@
 .tanvox-products-product-detail-hero {
   position: relative;
 }
+
+.tanvox-products-product-detail-hero tanvox-module-hero {
+  --tanvox-lead: 2.5rem;
+}
