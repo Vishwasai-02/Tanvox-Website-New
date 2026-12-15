@@ -7,9 +7,27 @@
  */
 export const PRODUCTS = [
   {
+    slug: 'rennto',
+    name: 'Rennto',
+    image: '/assets/Products/Rennto.jpeg',
+    line: 'Smart rental management for owners and tenants.',
+    searchTitle: 'Rennto: rental and PG management software | Tanvox',
+    searchDescription:
+      'A smart rental management platform that connects property owners and tenants for hostels, PGs and commercial spaces.',
+    promise: 'Smart rental management that connects property owners and tenants.',
+    forWho: [
+      'Owners of hostels, PGs and rental properties',
+      'Managers of commercial spaces',
+      'Tenants looking for a clear, secure rental experience',
+    ],
+    features: ['Property listings and property search', 'Tenant management', 'Rental tracking', 'Secure access for owners, tenants and staff'],
+    how: ['List your property', 'Onboard tenants', 'Track rent and manage day to day'],
+    hood: 'Multi-tenant platform, so each owner’s data stays separate.',
+  },
+  {
     slug: 'txpathwing',
     name: 'TXpathwing',
-    image: '/assets/img/HEALTH.png',
+    image: '/assets/Products/TXPathwing.jpg',
     line: 'A learning and career ecosystem for courses, training and internships.',
     status: 'Live',
     site: { label: 'Visit txpathwing.com', href: 'https://txpathwing.com' },
@@ -42,24 +60,6 @@ export const PRODUCTS = [
     features: ['Influencer profiles and discovery', 'Campaign creation and applications', 'Collaboration management', 'Payments and reporting'],
     how: ['Brands post a campaign', 'Influencers apply', 'Collaborate and report results'],
     hood: 'Cloud-hosted with secure access for brands and creators.',
-  },
-  {
-    slug: 'rennto',
-    name: 'Rennto',
-    image: '/assets/img/PMS.png',
-    line: 'Smart rental management for owners and tenants.',
-    searchTitle: 'Rennto: rental and PG management software | Tanvox',
-    searchDescription:
-      'A smart rental management platform that connects property owners and tenants for hostels, PGs and commercial spaces.',
-    promise: 'Smart rental management that connects property owners and tenants.',
-    forWho: [
-      'Owners of hostels, PGs and rental properties',
-      'Managers of commercial spaces',
-      'Tenants looking for a clear, secure rental experience',
-    ],
-    features: ['Property listings and property search', 'Tenant management', 'Rental tracking', 'Secure access for owners, tenants and staff'],
-    how: ['List your property', 'Onboard tenants', 'Track rent and manage day to day'],
-    hood: 'Multi-tenant platform, so each owner’s data stays separate.',
   },
 ];
 
