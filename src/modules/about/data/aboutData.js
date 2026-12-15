@@ -67,10 +67,46 @@ export const ABOUT_STATS = [
 ];
 
 export const LEADERSHIP_TEAM = [
-  { initials: 'FN', name: 'Founder name', role: 'Founder & CEO', accent: '#E3263B' },
-  { initials: 'CT', name: 'Team member', role: 'Chief Technology Officer', accent: '#5B7CFF' },
-  { initials: 'HS', name: 'Team member', role: 'Head of Cyber Security', accent: '#10B981' },
-  { initials: 'DL', name: 'Team member', role: 'Design Lead', accent: '#F59E0B' },
+  {
+    initials: 'SCVS',
+    name: 'Sare Chinna Venkata Subbaiah',
+    role: 'CEO',
+    bio: 'Driving strategic vision and technological excellence.',
+    accent: '#E3263B',
+    linkedin: '',
+  },
+  {
+    initials: 'VB',
+    name: 'Veera Bangaru',
+    role: 'Financial Officer',
+    bio: 'Financial expert ensuring sustainable growth.',
+    accent: '#5B7CFF',
+    linkedin: '',
+  },
+  {
+    initials: 'DN',
+    name: 'Dattimola Naveen',
+    role: 'Technical Officer',
+    bio: 'Technical architect of cutting-edge solutions.',
+    accent: '#10B981',
+    linkedin: '',
+  },
+  {
+    initials: 'KA',
+    name: 'Kalvacherla Akhil',
+    role: 'Operations Officer',
+    bio: 'Operations expert driving efficiency and growth.',
+    accent: '#F59E0B',
+    linkedin: '',
+  },
+  {
+    initials: 'MD',
+    name: 'Mohammad Arif Pasha',
+    role: 'Product Officer',
+    bio: 'Leading product strategy and innovation to deliver customer-centric solutions, drive business growth, and build products that create lasting impact.',
+    accent: '#A855F7',
+    linkedin: '',
+  },
 ];
 
 export const TAGLINE_MARQUEE = [
