@@ -43,6 +43,8 @@ export const QUOTE_TIMELINES = [
 export const QUOTE_STEPS = [
   {
     title: 'About you',
+    image: '/assets/From/from filling.jpg',
+    imageAlt: 'Person filling in a form on a clipboard',
     fields: [
       { name: 'name', label: 'Full name', required: true, half: true, autoComplete: 'name' },
       { name: 'email', label: 'Work email', type: 'email', required: true, half: true, autoComplete: 'email' },
@@ -53,6 +55,8 @@ export const QUOTE_STEPS = [
   },
   {
     title: 'Your project',
+    image: '/assets/From/project idea.jpg',
+    imageAlt: 'Smiling person with a lightbulb, checklist and target representing a project idea',
     fields: [
       { name: 'service', label: 'Service needed', type: 'select', required: true, options: QUOTE_SERVICES },
       { name: 'projectType', label: 'What do you need?', type: 'select', required: true, options: QUOTE_PROJECT_TYPES },
@@ -63,6 +67,8 @@ export const QUOTE_STEPS = [
   },
   {
     title: 'Scope',
+    image: '/assets/From/project details.jpg',
+    imageAlt: 'Person at a laptop surrounded by books, gears and a lightbulb, working through project details',
     fields: [
       { name: 'platforms', label: 'Platforms', type: 'select', options: ['Web', 'Android', 'iOS', 'Web and mobile'], half: true },
       { name: 'existing', label: 'Do you have an existing system?', type: 'select', options: ['Yes', 'No'], half: true },
@@ -72,6 +78,9 @@ export const QUOTE_STEPS = [
   },
   {
     title: 'Budget and contact',
+    image: '/assets/From/budget.png',
+    imageBg: '#000000',
+    imageAlt: 'Person at a computer with an approved profile card, ready to submit',
     fields: [
       { name: 'budget', label: 'Budget range', type: 'select', required: true, options: QUOTE_BUDGETS },
       { name: 'contactMethod', label: 'Best way to reach you', type: 'select', options: ['Email', 'Phone call', 'WhatsApp'], half: true },
@@ -82,6 +91,8 @@ export const QUOTE_STEPS = [
 ];
 
 export const QUOTE_FORM_SUCCESS = {
+  image: '/assets/From/complete.jpg',
+  imageAlt: 'Person celebrating at a desk beside a document stamped Done',
   title: 'Thank you, {name}.',
   text: 'Here is what happens next: 1. We review your request. 2. We call or write to clarify. 3. We send a proposal.',
 };

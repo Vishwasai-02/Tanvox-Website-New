@@ -1,0 +1,88 @@
+/* Per-step illustration beside multi-step forms (step.image in FormKit).
+   Desktop: form on the left, image card on the right. The card stretches to the full
+   height of the form section, the picture fills it (scales with the section height)
+   and stays pinned (sticky) while the page scrolls. Below 960px: small image on top. */
+.tanvox-pg-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;           /* card = same height as the form section */
+  width: 100%;
+}
+
+.tanvox-pg-form-layout > .tanvox-pg-form,
+.tanvox-pg-form-layout > .tanvox-pg-form-done {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  align-content: start;
+}
+
+.tanvox-pg-form-layout > .tanvox-pg-form-media {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  min-height: 460px;
+  margin: 0;
+  contain: size;                  /* the image never makes the row taller than the form */
+  overflow: clip;                 /* keeps position: sticky working */
+  border-radius: 0;
+  background: var(--media-bg, #ffffff);
+  
+  animation: tanvox-pg-media-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tanvox-pg-form-layout > .tanvox-pg-form-media img {
+  position: sticky;               /* stays fixed in view while scrolling */
+  top: 110px;
+  display: block;
+  width: 100%;
+  height: 100%;                   /* fills the section height */
+  max-height: calc(100vh - 140px);
+  padding: clamp(12px, 2vw, 28px);
+  object-fit: contain;
+  object-position: center;
+}
+
+@keyframes tanvox-pg-media-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 960px) {
+  .tanvox-pg-form-layout { grid-template-columns: minmax(0, 1fr); }
+  .tanvox-pg-form-layout > .tanvox-pg-form,
+  .tanvox-pg-form-layout > .tanvox-pg-form-done,
+  .tanvox-pg-form-layout > .tanvox-pg-form-media { grid-column: 1; }
+  .tanvox-pg-form-layout > .tanvox-pg-form-media {
+    grid-row: 1;
+    min-height: 0;
+    contain: none;
+    width: 260px;
+    max-width: 75%;
+    margin: 0 auto;
+  }
+  .tanvox-pg-form-layout > .tanvox-pg-form-media img {
+    position: static;
+    height: auto;
+    max-height: none;
+    padding: 0;
+  }
+  .tanvox-pg-form-layout > .tanvox-pg-form,
+  .tanvox-pg-form-layout > .tanvox-pg-form-done { grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tanvox-pg-form-layout > .tanvox-pg-form-media { animation: none; }
+}
+
+/* Success message sits centred next to the "complete" image */
+.tanvox-pg-form-layout > .tanvox-pg-form-done { align-self: center; }
+
+@media (max-width: 640px) {
+  .tanvox-pg-form-layout { gap: 20px; }
+  .tanvox-pg-form-layout > .tanvox-pg-form-media {
+    width: 190px;
+    max-width: 62%;
+  }
+}
