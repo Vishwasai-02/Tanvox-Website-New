@@ -7,7 +7,7 @@ export function OurStory() {
     <section className="tanvox-about-our-story-story tanvox-about-our-story-section">
       <div className="tanvox-about-our-story-container tanvox-about-our-story-story-grid">
         <div className="tanvox-about-our-story-story-text">
-          <SectionLabel index="01" label="Our story" />
+          <SectionLabel label="Our story" />
           <h2 className="tanvox-about-our-story-h2 tanvox-about-our-story-reveal">
             We started Tanvox to build software that{' '}
             <em className="tanvox-about-our-story-serif">doesn&apos;t break.</em>

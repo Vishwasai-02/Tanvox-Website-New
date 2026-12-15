@@ -74,7 +74,7 @@ export function CoreValues() {
     <section ref={sectionRef} className="tanvox-about-core-values-values tanvox-about-core-values-section tanvox-about-core-values-light">
       <div className="tanvox-about-core-values-container">
         <div className="tanvox-about-core-values-values-head">
-          <SectionLabel index="03" label="Our values" />
+          <SectionLabel label="Our values" />
           <h2 className="tanvox-about-core-values-h2 tanvox-about-core-values-reveal">
             Six principles behind <em className="tanvox-about-core-values-serif">every project.</em>
           </h2>

@@ -169,7 +169,7 @@ export function WhyTanvox() {
     <section ref={sectionRef} className="tanvox-home-why-tanvox-why tanvox-home-why-tanvox-section" id="why">
       <div className="tanvox-home-why-tanvox-container">
         <div className="tanvox-home-why-tanvox-why-head">
-          <SectionLabel index="05" label="Why Tanvox" />
+          <SectionLabel label="Why Tanvox" />
           <h2 className="tanvox-home-why-tanvox-h2 tanvox-home-why-tanvox-reveal">
             Engineering you can <em className="tanvox-home-why-tanvox-serif">depend on.</em>
           </h2>

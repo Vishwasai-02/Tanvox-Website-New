@@ -30,7 +30,7 @@ export function TechStack() {
   return (
     <section ref={sectionRef} className="tanvox-home-tech-stack-stack tanvox-home-tech-stack-section-sm" aria-label="Technologies">
       <div className="tanvox-home-tech-stack-container">
-        <SectionLabel index="07" label="Technologies we trust" center />
+        <SectionLabel label="Technologies we trust" center />
       </div>
 
       <Marquee className="tanvox-home-tech-stack-chips" speed={0.6}>

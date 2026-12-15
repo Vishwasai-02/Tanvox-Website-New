@@ -8,7 +8,7 @@ export function IndustriesHero() {
         eyebrow="Industries"
         title="Technology shaped by your industry"
         lead="We learn your rules, workflows and users before we choose the tools."
-        actions={[{ label: 'Start Project', to: '/get-a-quote' }]}
+       
       />
     </div>
   );

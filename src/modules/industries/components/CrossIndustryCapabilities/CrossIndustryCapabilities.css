@@ -1,3 +1,152 @@
 .tanvox-industries-cross-industry-capabilities {
   position: relative;
 }
+
+.tanvox-industries-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.tanvox-industries-cap-card {
+  --cap-accent: var(--red-2);
+
+  position: relative;
+  min-height: 258px;
+  padding: clamp(26px, 2.6vw, 34px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(
+      120% 100% at 100% 0%,
+      color-mix(in srgb, var(--cap-accent) 13%, transparent),
+      transparent 62%
+    ),
+    var(--surface);
+  transition:
+    transform 0.55s var(--ease),
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease),
+    box-shadow 0.55s var(--ease);
+}
+
+.tanvox-industries-cap-card:nth-child(2) {
+  --cap-accent: var(--blue);
+}
+
+.tanvox-industries-cap-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--line-2);
+  background:
+    radial-gradient(
+      120% 100% at 100% 0%,
+      color-mix(in srgb, var(--cap-accent) 20%, transparent),
+      transparent 62%
+    ),
+    var(--surface-2);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9);
+}
+
+.tanvox-industries-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.tanvox-industries-cap-index {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  transition: color 0.4s var(--ease);
+}
+
+.tanvox-industries-cap-card:hover .tanvox-industries-cap-index {
+  color: var(--text);
+}
+
+.tanvox-industries-cap-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  color: var(--cap-accent);
+  background: color-mix(in srgb, var(--cap-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cap-accent) 30%, transparent);
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease);
+}
+
+.tanvox-industries-cap-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tanvox-industries-cap-card:hover .tanvox-industries-cap-icon {
+  transform: translateY(-3px) rotate(-4deg);
+  border-color: color-mix(in srgb, var(--cap-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--cap-accent) 20%, transparent);
+}
+
+.tanvox-industries-cap-card h3 {
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.tanvox-industries-cap-card p {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.tanvox-industries-cap-rule {
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-top: auto;
+  border-radius: 2px;
+  background: var(--cap-accent);
+  transform-origin: left center;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.4s var(--ease);
+}
+
+.tanvox-industries-cap-card:hover .tanvox-industries-cap-rule {
+  transform: scaleX(1.8);
+}
+
+@media (max-width: 900px) {
+  .tanvox-industries-cap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tanvox-industries-cap-card {
+    min-height: 0;
+  }
+
+  .tanvox-industries-cap-rule {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tanvox-industries-cap-card:hover {
+    transform: none;
+  }
+}

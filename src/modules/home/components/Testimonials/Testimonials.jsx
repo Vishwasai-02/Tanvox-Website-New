@@ -57,7 +57,7 @@ export function Testimonials() {
       <div className="tanvox-home-testimonials-container">
         <div className="tanvox-home-testimonials-testi-head">
           <div>
-            <SectionLabel index="08" label="Client voices" />
+            <SectionLabel label="Client voices" />
             <h2 className="tanvox-home-testimonials-h2 tanvox-home-testimonials-reveal">
               Partners, <em className="tanvox-home-testimonials-serif">not vendors.</em>
             </h2>

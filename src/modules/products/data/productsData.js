@@ -1,16 +1,15 @@
 /**
- * Content from "Page-wise Content" section 3. Naming rule: Rennto, TXpathwing, TXhub, Uniflue.
+ * Content from "Page-wise Content" section 3. Naming rule: Rennto, TXpathwing, Uniflue.
  *
  * TODO(content owner), before launch:
- *  - TXhub: your notes call it a learning platform, the current site calls it an enterprise
- *    business platform. The copy below follows the current site. Replace it if the notes are right.
  *  - Confirm every feature list against the live product.
- *  - Add a `status` for Rennto and TXhub once you know it; add screenshots.
+ *  - Add a `status` for Rennto once you know it; add screenshots.
  */
 export const PRODUCTS = [
   {
     slug: 'txpathwing',
     name: 'TXpathwing',
+    image: '/assets/img/HEALTH.png',
     line: 'A learning and career ecosystem for courses, training and internships.',
     status: 'Live',
     site: { label: 'Visit txpathwing.com', href: 'https://txpathwing.com' },
@@ -29,6 +28,7 @@ export const PRODUCTS = [
   {
     slug: 'uniflue',
     name: 'Uniflue',
+    image: '/assets/img/AI_ASSIST.png',
     line: 'Where influencers and brands grow together.',
     status: 'Live',
     site: { label: 'Visit uniflue.com', href: 'https://uniflue.com' },
@@ -46,6 +46,7 @@ export const PRODUCTS = [
   {
     slug: 'rennto',
     name: 'Rennto',
+    image: '/assets/img/PMS.png',
     line: 'Smart rental management for owners and tenants.',
     searchTitle: 'Rennto: rental and PG management software | Tanvox',
     searchDescription:
@@ -59,18 +60,6 @@ export const PRODUCTS = [
     features: ['Property listings and property search', 'Tenant management', 'Rental tracking', 'Secure access for owners, tenants and staff'],
     how: ['List your property', 'Onboard tenants', 'Track rent and manage day to day'],
     hood: 'Multi-tenant platform, so each owner’s data stays separate.',
-  },
-  {
-    slug: 'txhub',
-    name: 'TXhub',
-    line: 'One platform for operations, collaboration, workflows and business insight.',
-    searchTitle: 'TXhub: business operations platform | Tanvox',
-    searchDescription: 'A platform for workflow automation, team collaboration, analytics and task management.',
-    promise: 'One platform to streamline operations, collaboration, workflows and business insight.',
-    forWho: [],
-    features: ['Workflow automation', 'Team collaboration', 'Analytics and business insight', 'Task management', 'Enterprise-grade security'],
-    how: ['Set up your workspace', 'Connect your teams and workflows', 'Track work and results'],
-    hood: '',
   },
 ];
 

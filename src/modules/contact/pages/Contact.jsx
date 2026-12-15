@@ -1,7 +1,7 @@
 import { usePageMeta } from '../../../hooks/usePageMeta';
 import { ContactHero } from '../components/ContactHero/ContactHero';
 import { ContactMain } from '../components/ContactMain/ContactMain';
-import { ContactMap } from '../components/ContactMap/ContactMap';
+// import { ContactMap } from '../components/ContactMap/ContactMap';
 import './Contact.css';
 
 export function Contact() {
@@ -14,7 +14,7 @@ export function Contact() {
     <div className="tanvox-pg-page tanvox-contact-page-contact-page">
       <ContactHero />
       <ContactMain />
-      <ContactMap />
+      {/* <ContactMap /> */}
     </div>
   );
 }

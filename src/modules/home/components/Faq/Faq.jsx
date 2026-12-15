@@ -52,7 +52,7 @@ export function Faq() {
     <section className="tanvox-home-faq-faq tanvox-home-faq-section" id="faq">
       <div className="tanvox-home-faq-container tanvox-home-faq-faq-grid">
         <div>
-          <SectionLabel index="09" label="FAQ" />
+          <SectionLabel label="FAQ" />
           <h2 className="tanvox-home-faq-h2 tanvox-home-faq-reveal">
             Questions, <em className="tanvox-home-faq-serif">answered.</em>
           </h2>
