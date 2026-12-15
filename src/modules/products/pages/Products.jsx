@@ -15,7 +15,9 @@ export function Products() {
     <div className="tanvox-pg-page tanvox-products-page-products-page">
       <ProductsHero />
       <ProductsList />
-      <CustomProducts />
+      <div id="custom-products">
+        <CustomProducts />
+      </div>
       <ProductsCta />
     </div>
   );

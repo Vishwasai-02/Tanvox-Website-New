@@ -1,3 +1,366 @@
 .tanvox-products-products-hero {
   position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.tanvox-products-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tanvox-products-hero-glow {
+  position: absolute;
+  width: min(46vw, 640px);
+  height: min(46vw, 640px);
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.42;
+}
+
+.tanvox-products-hero-glow-left {
+  top: 12%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(91, 124, 255, 0.34), transparent 65%);
+}
+
+.tanvox-products-hero-glow-right {
+  bottom: 6%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(227, 38, 59, 0.28), transparent 65%);
+}
+
+.tanvox-products-hero-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tanvox-products-hero-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--maxw);
+  height: 100svh;
+  min-height: 620px;
+  margin: 0 auto;
+  padding: clamp(88px, 10vh, 112px) var(--pad) clamp(28px, 4vh, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.tanvox-products-hero-center {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  max-width: 600px;
+}
+
+.tanvox-products-hero-center .tanvox-pg-eyebrow {
+  margin-bottom: 10px;
+}
+
+.tanvox-products-hero-title {
+  margin: 0 auto;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+.tanvox-products-hero-lead {
+  margin: 12px auto 0;
+  max-width: 44ch;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.55;
+}
+
+.tanvox-products-hero-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tanvox-products-hero-card {
+  position: absolute;
+  width: clamp(138px, 12vw, 186px);
+  aspect-ratio: 1 / 1.02;
+  will-change: transform;
+}
+
+.tanvox-products-hero-card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.tanvox-products-hero-card--purple .tanvox-products-hero-card-inner {
+  box-shadow: 0 22px 55px rgba(124, 58, 237, 0.2), 0 0 0 1px rgba(167, 139, 250, 0.25);
+}
+
+.tanvox-products-hero-card--blue .tanvox-products-hero-card-inner {
+  box-shadow: 0 22px 55px rgba(59, 130, 246, 0.2), 0 0 0 1px rgba(96, 165, 250, 0.25);
+}
+
+.tanvox-products-hero-card--violet .tanvox-products-hero-card-inner {
+  box-shadow: 0 22px 55px rgba(139, 92, 246, 0.22), 0 0 0 1px rgba(196, 181, 253, 0.25);
+}
+
+.tanvox-products-hero-card--red .tanvox-products-hero-card-inner {
+  box-shadow: 0 22px 55px rgba(227, 38, 59, 0.22), 0 0 0 1px rgba(255, 77, 94, 0.28);
+}
+
+.tanvox-products-hero-card--emerald .tanvox-products-hero-card-inner {
+  box-shadow: 0 22px 55px rgba(16, 185, 129, 0.18), 0 0 0 1px rgba(52, 211, 153, 0.24);
+}
+
+.tanvox-products-hero-card-media-light {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tanvox-products-hero-card-media-light img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tanvox-products-hero-card-chip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(11, 13, 20, 0.88);
+  color: #f3f4f7;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tanvox-products-hero-card-media-dark {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0d1018;
+}
+
+.tanvox-products-hero-card-media-dark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+}
+
+.tanvox-products-hero-card-overlay {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(6, 7, 11, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.tanvox-products-hero-card-overlay strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.tanvox-products-hero-card-overlay small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.tanvox-products-hero-card-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
+}
+
+.tanvox-products-hero-card-stat,
+.tanvox-products-hero-card-summary {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #171b28 0%, #0d1019 100%);
+}
+
+.tanvox-products-hero-card-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tanvox-products-hero-card-stat strong {
+  font-size: clamp(26px, 2.3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #f3f4f7;
+  line-height: 1.05;
+}
+
+.tanvox-products-hero-card-stat p {
+  margin: 0;
+  font-size: 12px;
+  color: #c9cdd8;
+}
+
+.tanvox-products-hero-sparkline {
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+
+.tanvox-products-hero-card-summary strong {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #f3f4f7;
+}
+
+.tanvox-products-hero-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tanvox-products-hero-card-tags span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 10px;
+  color: #d6dae6;
+}
+
+.tanvox-products-hero-pills {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 4.5vh, 44px);
+  transform: translateX(-50%);
+  z-index: 8;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(16, 19, 28, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.tanvox-products-hero-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c9cdd8;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.tanvox-products-hero-pill:hover,
+.tanvox-products-hero-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .tanvox-products-products-hero {
+    min-height: 0;
+  }
+
+  .tanvox-products-hero-stage {
+    height: auto;
+    min-height: 0;
+    padding: 124px var(--pad) 56px;
+    gap: 32px;
+  }
+
+  .tanvox-products-hero-orbit {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .tanvox-products-hero-card {
+    position: static;
+    width: clamp(132px, 28vw, 176px);
+    transform: none !important;
+  }
+
+  .tanvox-products-hero-pills {
+    position: static;
+    transform: none;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tanvox-products-products-hero {
+    min-height: 0;
+  }
+
+  .tanvox-products-hero-stage {
+    min-height: 0;
+    padding: 132px var(--pad) 64px;
+    gap: 36px;
+  }
+
+  .tanvox-products-hero-orbit {
+    position: static;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .tanvox-products-hero-card {
+    position: static;
+    width: 180px;
+  }
+
+  .tanvox-products-hero-pills {
+    position: static;
+    transform: none;
+    margin-top: 0;
+  }
 }

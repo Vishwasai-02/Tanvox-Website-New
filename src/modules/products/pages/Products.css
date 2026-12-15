@@ -1,3 +1,5 @@
 .tanvox-products-page-products-page {
   position: relative;
+  animation: none;
+  transform: none;
 }

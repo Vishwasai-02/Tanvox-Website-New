@@ -4,6 +4,7 @@ import { Observer } from 'gsap/Observer';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { SplitText } from 'gsap/SplitText';
+import { useMotion } from '../../../app/providers/MotionProvider';
 
 gsap.registerPlugin(Observer, ScrollTrigger, ScrollToPlugin, SplitText);
 
@@ -28,6 +29,7 @@ const SEL = {
  *  - prefers-reduced-motion: no GSAP at all, slides render as a plain stacked list (CSS).
  */
 export function useProductsSlider(stageRef, count) {
+  const { lenisRef } = useMotion();
   const [active, setActive] = useState(0);
   const goToRef = useRef(() => {});
   const goTo = useCallback((index) => goToRef.current(index), []);
@@ -55,10 +57,12 @@ export function useProductsSlider(stageRef, count) {
       let snapping = false;
       let releasing = false;
       let engaged = false;
+      let scrollTimer = null;
 
       stage.classList.add('is-animated');
 
       // Reference: hide every section behind its wrappers...
+      gsap.set(slides, { autoAlpha: 0, zIndex: 0 });
       gsap.set(outerWrappers, { yPercent: 100 });
       gsap.set(innerWrappers, { yPercent: -100 });
       // ...but show slide 0 already settled, so the stage is never an empty block while scrolling in.
@@ -66,20 +70,62 @@ export function useProductsSlider(stageRef, count) {
       gsap.set(slides[0], { autoAlpha: 1, zIndex: 1 });
       currentIndex = 0;
 
+      function clearScrollTimer() {
+        if (scrollTimer !== null) {
+          clearTimeout(scrollTimer);
+          scrollTimer = null;
+        }
+      }
+
+      function scrollPageTo(y, duration, onComplete, lock = false) {
+        clearScrollTimer();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          clearScrollTimer();
+          onComplete?.();
+        };
+
+        scrollTimer = setTimeout(finish, Math.round(duration * 1000) + 120);
+
+        const lenis = lenisRef.current;
+        if (lenis) {
+          lenis.scrollTo(y, {
+            force: true,
+            duration,
+            lock,
+            onComplete: finish,
+          });
+        } else {
+          gsap.to(window, {
+            scrollTo: { y, autoKill: false },
+            duration,
+            ease: 'power2.inOut',
+            overwrite: true,
+            onComplete: finish,
+          });
+        }
+      }
+
       function gotoSection(index, direction) {
         animating = true;
         const fromTop = direction === -1;
         const dFactor = fromTop ? -1 : 1;
+        const prevIndex = currentIndex;
         const tl = gsap.timeline({
-          defaults: { duration: 1.25, ease: 'power1.inOut' },
+          defaults: { duration: 1.15, ease: 'power1.inOut' },
           onComplete: () => {
+            if (prevIndex >= 0 && prevIndex !== index) {
+              gsap.set(slides[prevIndex], { autoAlpha: 0, zIndex: 0 });
+            }
             animating = false;
           },
         });
 
-        if (currentIndex >= 0) {
-          gsap.set(slides[currentIndex], { zIndex: 0 });
-          tl.to(images[currentIndex], { yPercent: -15 * dFactor }).set(slides[currentIndex], { autoAlpha: 0 });
+        if (prevIndex >= 0 && prevIndex !== index) {
+          gsap.set(slides[prevIndex], { zIndex: 0 });
+          tl.to(images[prevIndex], { yPercent: -15 * dFactor }, 0);
         }
 
         gsap.set(slides[index], { autoAlpha: 1, zIndex: 1 });
@@ -96,7 +142,7 @@ export function useProductsSlider(stageRef, count) {
             {
               autoAlpha: 1,
               yPercent: 0,
-              duration: 1,
+              duration: 0.95,
               ease: 'power2',
               stagger: { each: 0.02, from: 'random' },
             },
@@ -105,8 +151,8 @@ export function useProductsSlider(stageRef, count) {
           .fromTo(
             reveals[index],
             { autoAlpha: 0, y: 28 * dFactor },
-            { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08 },
-            0.55
+            { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power2.out', stagger: 0.08 },
+            0.48
           );
 
         currentIndex = index;
@@ -147,18 +193,20 @@ export function useProductsSlider(stageRef, count) {
         if (engaged || releasing) return;
         engaged = true;
         stage.classList.add('is-engaged');
+        lenisRef.current?.lock();
         observer.enable();
         snapping = true;
-        gsap.to(window, {
-          scrollTo: { y: stageTop(), autoKill: false },
-          duration: 0.6,
-          ease: 'power2.out',
-          overwrite: true,
-          onComplete: () => {
-            snapping = false;
-            const target = direction > 0 ? 0 : last;
-            if (currentIndex !== target) gotoSection(target, direction);
-          },
+        const target = direction > 0 ? 0 : last;
+        if (currentIndex !== target) {
+          gsap.set(slides, { autoAlpha: 0, zIndex: 0 });
+          gsap.set([outerWrappers[target], innerWrappers[target], images[target]], { yPercent: 0 });
+          gsap.set([splitHeadings[target].chars, reveals[target]], { autoAlpha: 1, yPercent: 0, y: 0 });
+          gsap.set(slides[target], { autoAlpha: 1, zIndex: 1 });
+          currentIndex = target;
+          setActive(target);
+        }
+        scrollPageTo(stageTop(), 0.55, () => {
+          snapping = false;
         });
       }
 
@@ -167,6 +215,7 @@ export function useProductsSlider(stageRef, count) {
         engaged = false;
         snapping = false;
         observer.disable();
+        lenisRef.current?.unlock();
         stage.classList.remove('is-engaged');
       }
 
@@ -175,22 +224,21 @@ export function useProductsSlider(stageRef, count) {
         releasing = true;
         disengage();
         const y = direction > 0 ? stageTop() + stage.offsetHeight : Math.max(0, stageTop() - window.innerHeight);
-        gsap.to(window, {
-          scrollTo: { y, autoKill: false },
-          duration: 0.8,
-          ease: 'power2.inOut',
-          overwrite: true,
-          onComplete: () => {
+        scrollPageTo(
+          y,
+          0.7,
+          () => {
             releasing = false;
           },
-        });
+          true
+        );
       }
 
-      // Snap zone: engage when the stage is within 15% of the viewport edge, either direction.
+      // Snap zone: engage symmetrically from top or bottom so scrolling back up starts cleanly at the last product.
       const trigger = ScrollTrigger.create({
         trigger: stage,
-        start: 'top 15%',
-        end: 'bottom 85%',
+        start: 'top 20%',
+        end: 'bottom 20%',
         onEnter: () => engage(1),
         onEnterBack: () => engage(-1),
         onLeave: disengage,
@@ -210,9 +258,11 @@ export function useProductsSlider(stageRef, count) {
       window.addEventListener('keydown', onKey);
 
       return () => {
+        clearScrollTimer();
         window.removeEventListener('keydown', onKey);
         observer.kill();
         trigger.kill();
+        lenisRef.current?.unlock();
         splitHeadings.forEach((s) => s.revert());
         gsap.set([...slides, ...images, ...outerWrappers, ...innerWrappers, ...reveals.flat()], { clearProps: 'all' });
         stage.classList.remove('is-animated', 'is-engaged');
@@ -221,7 +271,7 @@ export function useProductsSlider(stageRef, count) {
     });
 
     return () => mm.revert();
-  }, [stageRef, count]);
+  }, [stageRef, count, lenisRef]);
 
   return { active, goTo };
 }
