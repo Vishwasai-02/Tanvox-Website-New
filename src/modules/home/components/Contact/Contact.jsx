@@ -3,6 +3,7 @@ import { useToast } from '../../../../app/providers/ToastProvider';
 import { Button } from '../../../../components/common/Button/Button';
 import { CtaSection } from '../../../../components/shared/CtaTitle/CtaTitle';
 import { SITE_META } from '../../../../data/siteData';
+import { submitForm } from '../../../../lib/submitForm';
 import { CONTACT_PILLS } from '../../data/homeData';
 import './Contact.css';
 
@@ -23,6 +24,7 @@ const INITIAL_ERRORS = {
 export function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState(INITIAL_ERRORS);
+  const [sending, setSending] = useState(false);
   const { showToast } = useToast();
 
   const toggleService = (val) => {
@@ -42,8 +44,13 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Hidden honeypot field: real visitors never fill it, bots often do
+    const honeypot = new FormData(e.currentTarget).get('website_url');
+    if (honeypot) return;
+
     const validName = form.name.trim().length > 0;
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
     const validMessage = form.message.trim().length > 0;
@@ -59,9 +66,28 @@ export function Contact() {
       return;
     }
 
-    setForm(INITIAL_FORM);
-    setErrors(INITIAL_ERRORS);
-    showToast('Thanks! We’ll be in touch within one business day.');
+    // Send the labels ("Web app, AI & Automation") rather than internal values, so the sheet reads clearly
+    const interests = CONTACT_PILLS.filter((p) => form.services.includes(p.value))
+      .map((p) => p.label)
+      .join(', ');
+
+    setSending(true);
+    try {
+      await submitForm('home-enquiry', {
+        interests,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        company: form.company.trim(),
+        project: form.message.trim(),
+      });
+      setForm(INITIAL_FORM);
+      setErrors(INITIAL_ERRORS);
+      showToast('Thanks! We’ll be in touch within one business day.');
+    } catch {
+      showToast(`Something went wrong. Please email ${SITE_META.email}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -155,10 +181,19 @@ export function Contact() {
             <span>Tell us about your project</span>
           </label>
 
-          <Button type="submit" variant="primary" block arrow>
-            Send enquiry
+          {/* Honeypot: hidden from people and from screen readers. Bots fill it in and are ignored. */}
+          <input
+            type="text"
+            name="website_url"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+          />
+
+          <Button type="submit" variant="primary" block arrow disabled={sending}>
+            {sending ? 'Sending…' : 'Send enquiry'}
           </Button>
-          <p className="tanvox-home-contact-form-note">Prototype form — submissions aren&apos;t sent anywhere yet.</p>
         </form>
       </div>
     </CtaSection>

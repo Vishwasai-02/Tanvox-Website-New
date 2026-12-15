@@ -1,7 +1,9 @@
 /**
  * Form submission helper.
- * Set VITE_FORM_ENDPOINT in .env to your Google Apps Script web app URL (ends in /exec).
- * Until it is set, the form only simulates a successful send.
+ * Set VITE_FORM_ENDPOINT in .env to your Google Apps Script web app URL (ends in /exec),
+ * then restart the dev server, because Vite only reads .env at startup.
+ *
+ * Any failure throws, so the form shows an error instead of a false "thanks".
  */
 const ENDPOINT = import.meta.env?.VITE_FORM_ENDPOINT;
 
@@ -22,12 +24,7 @@ function fileToPayload(file) {
 
 export async function submitForm(kind, values) {
   if (!ENDPOINT) {
-    if (import.meta.env?.DEV) {
-      // eslint-disable-next-line no-console
-      console.info('[form:%s] VITE_FORM_ENDPOINT not set, simulated submit', kind, values);
-    }
-    await new Promise((r) => setTimeout(r, 600));
-    return { ok: true, simulated: true };
+    throw new Error('VITE_FORM_ENDPOINT is not set. Add it to .env and restart the dev server.');
   }
 
   const payload = { form: kind };
@@ -43,7 +40,13 @@ export async function submitForm(kind, values) {
   });
   if (!res.ok) throw new Error(`Submit failed (${res.status})`);
 
-  const result = await res.json().catch(() => null);
-  if (result && result.ok === false) throw new Error(result.error || 'Submit failed');
+  // A login page or any other non-JSON reply means the script never stored the data
+  let result;
+  try {
+    result = await res.json();
+  } catch {
+    throw new Error('The form endpoint did not return JSON. Check the Apps Script deployment access is set to "Anyone".');
+  }
+  if (!result || result.ok !== true) throw new Error(result?.error || 'Submit failed');
   return { ok: true };
 }
