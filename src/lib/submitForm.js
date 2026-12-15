@@ -1,11 +1,24 @@
 /**
  * Form submission helper.
- *
- * Set VITE_FORM_ENDPOINT (e.g. in .env) to the URL that receives form posts
- * (your API, Formspree, a serverless function...). Until it is set the form
- * only simulates a successful send, so nothing is delivered anywhere.
+ * Set VITE_FORM_ENDPOINT in .env to your Google Apps Script web app URL (ends in /exec).
+ * Until it is set, the form only simulates a successful send.
  */
 const ENDPOINT = import.meta.env?.VITE_FORM_ENDPOINT;
+
+// Apps Script cannot read multipart uploads, so files are sent as base64 text
+function fileToPayload(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () =>
+      resolve({
+        name: file.name,
+        type: file.type || 'application/octet-stream',
+        data: String(reader.result).split(',')[1],
+      });
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export async function submitForm(kind, values) {
   if (!ENDPOINT) {
@@ -17,20 +30,20 @@ export async function submitForm(kind, values) {
     return { ok: true, simulated: true };
   }
 
-  const hasFile = Object.values(values).some((v) => typeof File !== 'undefined' && v instanceof File);
-  let res;
-  if (hasFile) {
-    const body = new FormData();
-    body.append('form', kind);
-    Object.entries(values).forEach(([k, v]) => body.append(k, v ?? ''));
-    res = await fetch(ENDPOINT, { method: 'POST', body });
-  } else {
-    res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ form: kind, ...values }),
-    });
+  const payload = { form: kind };
+  for (const [key, value] of Object.entries(values)) {
+    payload[key] = typeof File !== 'undefined' && value instanceof File ? await fileToPayload(value) : value ?? '';
   }
+
+  // text/plain keeps this a "simple" request, so the browser does not send a preflight that Apps Script rejects
+  const res = await fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+  });
   if (!res.ok) throw new Error(`Submit failed (${res.status})`);
+
+  const result = await res.json().catch(() => null);
+  if (result && result.ok === false) throw new Error(result.error || 'Submit failed');
   return { ok: true };
 }

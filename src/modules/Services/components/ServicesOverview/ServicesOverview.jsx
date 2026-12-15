@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { SERVICES_DATA } from "../../data/servicesData";
@@ -43,16 +42,10 @@ export default function ServicesOverview() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="tanvox-services-grid-section"
-    >
+    <section ref={sectionRef} className="tanvox-services-grid-section">
       <div className="tanvox-services-grid-container">
-
         <div className="tanvox-services-grid-heading tanvox-services-grid-reveal">
-          <span className="tanvox-services-grid-eyebrow">
-            WHAT WE DO
-          </span>
+          <span className="tanvox-services-grid-eyebrow">WHAT WE DO</span>
 
           <h2>Our Services</h2>
 
@@ -68,45 +61,25 @@ export default function ServicesOverview() {
               className="tanvox-service-card tanvox-services-grid-reveal"
               key={service.id}
               style={{
-                "--reveal-delay": `${(index % 3) * 120}ms`,
+                // Left-to-right stagger across the whole grid
+                "--reveal-delay": `${index * 120}ms`,
               }}
             >
-              <Link
-                to={service.link}
-                className="tanvox-service-card-link"
-              >
-                <div className="tanvox-service-card-image">
-                  <img
-                    src={service.image}
-                    alt={service.alt || service.title}
-                    loading="lazy"
-                  />
-                </div>
+              <div className="tanvox-service-card-image">
+                <img
+                  src={service.image}
+                  alt={service.alt || service.title}
+                  loading="lazy"
+                />
+              </div>
 
-                <div className="tanvox-service-card-content">
-                  <div className="tanvox-service-card-icon">
-                    {service.icon}
-                  </div>
-
-                  <h3>{service.title}</h3>
-
-                  <p>{service.description}</p>
-
-                  <ul>
-                    {service.features?.map((feature, featureIndex) => (
-                      <li key={featureIndex}>{feature}</li>
-                    ))}
-                  </ul>
-
-                  <span className="tanvox-service-card-arrow">
-                    Explore service →
-                  </span>
-                </div>
-              </Link>
+              <div className="tanvox-service-card-content">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </div>
             </article>
           ))}
         </div>
-
       </div>
     </section>
   );

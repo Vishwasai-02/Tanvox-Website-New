@@ -23,7 +23,7 @@ export function Careers() {
     <div className="tanvox-pg-page tanvox-careers-page-careers-page">
       <CareersHero />
       <WhyWorkHere />
-      <CareerDisciplines />
+      
       <OpenRoles onApply={apply} />
       <CareerApplication role={role} />
     </div>

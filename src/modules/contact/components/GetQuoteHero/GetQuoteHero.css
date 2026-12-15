@@ -1,3 +1,22 @@
 .tanvox-contact-get-quote-hero {
   position: relative;
+  text-align: center;
+}
+
+/* PageKit's heading and lead are block boxes with a max width but no side margins,
+   so they sit on the left edge. Auto side margins center the boxes; text-align then centers the text inside them. */
+.tanvox-contact-get-quote-hero .tanvox-pg-h1,
+.tanvox-contact-get-quote-hero .tanvox-pg-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Centers the eyebrow label */
+.tanvox-contact-get-quote-hero .tanvox-pg-eyebrow {
+  display: block;
+}
+
+/* Balances the line lengths of the centered lead so no single word is left alone on a line */
+.tanvox-contact-get-quote-hero .tanvox-pg-lead {
+  text-wrap: balance;
 }

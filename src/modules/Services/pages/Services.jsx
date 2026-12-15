@@ -12,7 +12,7 @@ function Services() {
       <ServicesHero />
       <ServicesOverview />
       <Process />
-      <WhereToStart />
+     
       <ServicesCTA />
     </div>
   );

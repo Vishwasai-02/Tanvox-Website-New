@@ -1,3 +1,66 @@
 .tanvox-careers-careers-hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+
+  /* Background image with a dark gradient on the left so the text stays readable */
+  background-color: #06080b;
+  background-image:
+    linear-gradient(90deg, rgba(6, 8, 11, 0.92) 0%, rgba(6, 8, 11, 0.55) 40%, rgba(6, 8, 11, 0) 70%),
+    url("/assets/Career/career-background.png");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+/* Keeps PageKit content above the background and overlay.
+   Limiting the width keeps the text on the dark part of the image. */
+.tanvox-careers-careers-hero > * {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  max-width: 60%;
+}
+
+/* Soft shadow behind the headline so it stands out over the image */
+.tanvox-careers-careers-hero h1 {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Tablet and phone */
+@media (max-width: 900px) {
+  .tanvox-careers-careers-hero {
+    min-height: 560px;
+    /* Shifts the crop on narrow screens. No !important is needed now that the image is in the CSS. */
+    background-position: 70% center;
+  }
+
+  .tanvox-careers-careers-hero > * {
+    max-width: 100%;
+  }
+
+  /* Darkens the whole hero on narrow screens so the cards don't sit behind the text */
+  .tanvox-careers-careers-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 8, 11, 0.85) 0%,
+      rgba(6, 8, 11, 0.6) 60%,
+      rgba(6, 8, 11, 0.85) 100%
+    );
+  }
+}
+
+.tanvox-pg-lead {
+  max-width: 720px;
+  margin-top: 50px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.7;
 }
