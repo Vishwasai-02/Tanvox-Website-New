@@ -1,6 +1,4 @@
-
-
- .tanvox-layout-navbar-container {
+.tanvox-layout-navbar-container {
   width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
@@ -14,7 +12,6 @@
   right: 0;
   z-index: 1000;
   padding: 18px 0;
-  
 }
 
 .tanvox-layout-navbar-nav::before {
@@ -25,7 +22,7 @@
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border-bottom: 1px solid var(--line);
-  
+
   transition: opacity 0.5s var(--ease);
 }
 
@@ -36,8 +33,6 @@
 .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled::before {
   opacity: 1;
 }
-
-
 
 .tanvox-layout-navbar-nav-inner {
   position: relative;
@@ -127,38 +122,60 @@
 
 .tanvox-layout-navbar-burger {
   display: none;
-  width: 46px;
-  height: 46px;
+  flex-shrink: 0; /* never squeezed by the logo */
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid var(--line-2);
+  color: var(--text);
   position: relative;
   z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.3s var(--ease);
 }
 
+/* Both bars are centred on the button with top: 50% and moved with transforms,
+   so the hamburger and the X stay perfectly centred and morph into each other */
 .tanvox-layout-navbar-burger span {
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 50%;
+  top: 50%;
+  width: 18px;
   height: 1.5px;
+  margin: -0.75px 0 0 -9px;
+  border-radius: 2px;
   background: currentColor;
-  transition: transform 0.5s var(--ease), top 0.5s var(--ease);
+  transition: transform 0.5s var(--ease), background 0.3s var(--ease);
 }
 
 .tanvox-layout-navbar-burger span:first-child {
-  top: 19px;
+  transform: translateY(-3.5px);
 }
 
 .tanvox-layout-navbar-burger span:last-child {
-  top: 26px;
+  transform: translateY(3.5px);
+}
+
+.tanvox-layout-navbar-burger:active {
+  transform: scale(0.94);
+}
+
+/* Open state: red ring and a clearly visible white X */
+.tanvox-layout-navbar-menu-open .tanvox-layout-navbar-burger {
+  border-color: var(--red);
+  background: rgba(227, 38, 59, 0.14);
+}
+
+.tanvox-layout-navbar-menu-open .tanvox-layout-navbar-burger span {
+  background: #fff;
 }
 
 .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-burger span:first-child {
-  top: 22.5px;
   transform: rotate(45deg);
 }
 
 .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-burger span:last-child {
-  top: 22.5px;
   transform: rotate(-45deg);
 }
 
@@ -171,6 +188,12 @@
   pointer-events: none;
 }
 
+/* With motion on, the whole menu is revealed as a circle from the burger (animated in Navbar.jsx).
+   Without motion (html.js is not set) it simply appears. */
+html.js .tanvox-layout-navbar-menu {
+  clip-path: circle(0% at calc(100% - 42px) 36px);
+}
+
 .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-menu {
   visibility: visible;
   pointer-events: auto;
@@ -180,17 +203,20 @@
   position: absolute;
   inset: 0;
   background: var(--bg-2);
-  clip-path: circle(0% at calc(100% - 44px) 40px);
 }
 
+/* The menu starts directly under the header: header height + a small, screen-height based gap.
+   If the screen is too short for everything, the menu scrolls inside itself, never the page behind. */
 .tanvox-layout-navbar-menu-inner {
   position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 110px;
-  padding-bottom: 36px;
+  padding-top: calc(var(--tanvox-nav-h, 72px) + clamp(8px, 2.5svh, 28px));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tanvox-layout-navbar-menu-links {
@@ -201,13 +227,21 @@
 .tanvox-layout-navbar-menu-links a {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
+  gap: 14px;
+  padding: clamp(8px, 1.9svh, 20px) 0;
   border-bottom: 1px solid var(--line);
-  overflow: visible;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s var(--ease);
 }
 
+.tanvox-layout-navbar-menu-links a:first-child {
+  border-top: 1px solid var(--line);
+}
+
+/* Fixed-width number column, so every link starts at exactly the same x position */
 .tanvox-layout-navbar-menu-links small {
+  flex: 0 0 2.2em;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--red-2);
@@ -215,24 +249,65 @@
 
 .tanvox-layout-navbar-menu-links span {
   display: inline-block;
-  font-size: clamp(2.4rem, 10vw, 4.5rem);
+  min-width: 0;
+  color: var(--text);
+  /* Scales with the screen width and height, so "Collaborations" fits at 320px and short screens still fit */
+  font-size: clamp(1.9rem, 8.5vw, 4rem);
+  font-size: clamp(1.7rem, min(8.5vw, 6svh), 4rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.05;
+  transition: color 0.3s var(--ease);
 }
 
+/* Tap and hover feedback; the page you are on stays red */
+.tanvox-layout-navbar-menu-links a:active {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tanvox-layout-navbar-menu-links a:active span,
+.tanvox-layout-navbar-menu-links a[aria-current="page"] span {
+  color: var(--red-2);
+}
+
+@media (hover: hover) {
+  .tanvox-layout-navbar-menu-links a:hover span {
+    color: var(--red-2);
+  }
+}
+
+/* Pinned to the bottom of the menu; follows the links when the screen is short */
 .tanvox-layout-navbar-menu-foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  gap: 14px 16px;
+  margin-top: auto;
+  padding-top: clamp(20px, 3svh, 32px);
   color: var(--muted);
   font-size: 15px;
 }
 
+.tanvox-layout-navbar-menu-foot a {
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .tanvox-layout-navbar-menu-social {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+/* Page behind the menu cannot scroll while the menu is open (also covers browsers where Lenis is off) */
+body.tanvox-layout-navbar-menu-open {
+  overflow: hidden;
+}
+
+html:has(body.tanvox-layout-navbar-menu-open) {
+  overflow: hidden;
+  scrollbar-gutter: stable; /* no sideways jump when the scrollbar disappears on tablets */
 }
 
 @media (max-width: 1180px) {
@@ -251,6 +326,79 @@
   .tanvox-layout-navbar-burger {
     display: block;
   }
+
+  /* Header: one fixed height per state, so the menu can start exactly below it */
+  :root {
+    --tanvox-nav-pad: 14px;
+    --tanvox-nav-h: 72px; /* 14 + 44 (burger) + 14 */
+  }
+
+  .tanvox-layout-navbar-nav {
+    padding: var(--tanvox-nav-pad) 0;
+    transition: padding 0.3s var(--ease);
+  }
+
+  .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled {
+    padding: 10px 0;
+  }
+
+  .tanvox-layout-navbar-nav-inner {
+    gap: 16px;
+  }
+
+  .tanvox-layout-navbar-brand {
+    min-width: 0;
+  }
+
+  .tanvox-layout-navbar-brand-logo {
+    height: 42px;
+    max-width: 100%;
+  }
+
+  .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled .tanvox-layout-navbar-brand-logo {
+    height: 38px;
+  }
+
+  /* While the menu is open the header always uses its full size (so the menu's top gap is exact)
+     and blends into the menu instead of showing a second translucent bar */
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav,
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled {
+    padding: var(--tanvox-nav-pad) 0;
+  }
+
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav .tanvox-layout-navbar-brand-logo,
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled .tanvox-layout-navbar-brand-logo {
+    height: 42px;
+  }
+
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav::before {
+    background: transparent;
+    border-bottom-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  :root {
+    --tanvox-nav-pad: 12px;
+    --tanvox-nav-h: 68px; /* 12 + 44 + 12 */
+  }
+
+  .tanvox-layout-navbar-nav-inner {
+    gap: 12px;
+  }
+
+  .tanvox-layout-navbar-brand-logo,
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav .tanvox-layout-navbar-brand-logo,
+  .tanvox-layout-navbar-menu-open .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled .tanvox-layout-navbar-brand-logo {
+    height: 38px;
+  }
+
+  .tanvox-layout-navbar-nav.tanvox-layout-navbar-is-scrolled .tanvox-layout-navbar-brand-logo {
+    height: 36px;
+  }
 }
 
 /* Start Project inside the mobile menu: full-width button (dev doc, navbar behaviour) */
@@ -258,6 +406,8 @@
   flex: 1 1 100%;
   display: block;
   padding: 16px 24px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
   border-radius: 999px;
   background: var(--red);
   color: #fff;
@@ -265,6 +415,7 @@
   text-align: center;
 }
 .tanvox-layout-navbar-menu-cta:hover { background: var(--navy); }
+.tanvox-layout-navbar-menu-cta:active { transform: scale(0.98); }
 
 /* 8 links + button need tighter spacing between 1025px and 1280px */
 @media (min-width: 1025px) and (max-width: 1280px) {

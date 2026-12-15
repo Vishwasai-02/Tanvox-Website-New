@@ -8,6 +8,13 @@ import { MOBILE_MENU_LINKS, PRIMARY_NAV_LINKS, SITE_META, SOCIAL_LINKS, START_PR
 import { Button } from '../../common/Button/Button';
 import './Navbar.css';
 
+const MENU_OPEN_CLASS = 'tanvox-layout-navbar-menu-open';
+const MOBILE_MENU_MAX = 1024; // must match the max-width breakpoint in Navbar.css
+
+// The menu opens as a circle growing from the burger button (top right)
+const CLIP_CLOSED = 'circle(0% at calc(100% - 42px) 36px)';
+const CLIP_OPEN = 'circle(150% at calc(100% - 42px) 36px)';
+
 export function Navbar() {
   const location = useLocation();
   const isActivePath = (item) =>
@@ -17,7 +24,7 @@ export function Navbar() {
   const navRef = useRef(null);
   const menuRef = useRef(null);
 
-  const { motion, navigateWithCurtain, toggleMenu, menuTlRef } = useMotion();
+  const { motion, navigateWithCurtain, toggleMenu, menuTlRef, menuOpen } = useMotion();
   useScramble(navRef);
 
   // Scroll hide/scrolled & active section tracking
@@ -64,7 +71,11 @@ export function Navbar() {
     };
   }, [motion, location.pathname]);
 
-  // Mobile menu timeline & Escape handler
+  // Mobile menu timeline.
+  // The circle reveal is applied to the whole menu (not only its background), so the links can never
+  // show up over the page before the circle covers them. Everything uses explicit fromTo() values and
+  // a gsap.context, so React StrictMode (which runs effects twice in development) cannot leave the
+  // numbers, the Start Project button, the email and the social links stuck at opacity 0.
   useEffect(() => {
     if (!motion || !menuRef.current) {
       menuTlRef.current = null;
@@ -72,31 +83,46 @@ export function Navbar() {
     }
 
     const menuEl = menuRef.current;
-    const tl = gsap
-      .timeline({ paused: true })
-      .to(menuEl.querySelector('.tanvox-layout-navbar-menu-bg'), {
-        clipPath: 'circle(150% at calc(100% - 44px) 40px)',
-        duration: 0.9,
-        ease: 'expo.inOut',
-      })
-      .from(
-        menuEl.querySelectorAll('.tanvox-layout-navbar-menu-links span'),
-        { yPercent: 110, duration: 0.9, stagger: 0.06, ease: 'expo.out' },
-        0.35
-      )
-      .from(
-        menuEl.querySelectorAll('.tanvox-layout-navbar-menu-links small, .tanvox-layout-navbar-menu-foot'),
-        { opacity: 0, duration: 0.6, stagger: 0.04 },
-        0.5
-      );
-
-    menuTlRef.current = tl;
+    const ctx = gsap.context(() => {
+      menuTlRef.current = gsap
+        .timeline({ paused: true })
+        .fromTo(menuEl, { clipPath: CLIP_CLOSED }, { clipPath: CLIP_OPEN, duration: 0.8, ease: 'power3.inOut' }, 0)
+        .fromTo(
+          menuEl.querySelectorAll('.tanvox-layout-navbar-menu-links span'),
+          { yPercent: 110 },
+          { yPercent: 0, duration: 0.8, stagger: 0.05, ease: 'expo.out' },
+          0.38
+        )
+        .fromTo(
+          menuEl.querySelectorAll('.tanvox-layout-navbar-menu-links small, .tanvox-layout-navbar-menu-foot'),
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5, stagger: 0.04, ease: 'power2.out' },
+          0.5
+        );
+    }, menuEl);
 
     return () => {
-      tl.kill();
+      ctx.revert();
       menuTlRef.current = null;
     };
   }, [motion, menuTlRef]);
+
+  // Close the menu if the screen grows into the desktop layout (e.g. rotating a tablet),
+  // otherwise the page would stay locked behind a menu that no longer exists.
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > MOBILE_MENU_MAX && document.body.classList.contains(MENU_OPEN_CLASS)) {
+        toggleMenu(false);
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [toggleMenu]);
+
+  // Close the menu whenever the route changes (covers the browser back / forward buttons too)
+  useEffect(() => {
+    if (document.body.classList.contains(MENU_OPEN_CLASS)) toggleMenu(false);
+  }, [location.pathname, toggleMenu]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -158,8 +184,8 @@ export function Navbar() {
             <button
               type="button"
               className="tanvox-layout-navbar-burger"
-              aria-label="Open menu"
-              aria-expanded="false"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
               aria-controls="menu"
               onClick={() => toggleMenu()}
             >
@@ -172,7 +198,7 @@ export function Navbar() {
 
       <div ref={menuRef} className="tanvox-layout-navbar-menu" id="menu" aria-hidden="true">
         <div className="tanvox-layout-navbar-menu-bg" />
-        <div className="tanvox-layout-navbar-menu-inner tanvox-layout-navbar-container">
+        <div className="tanvox-layout-navbar-menu-inner tanvox-layout-navbar-container" data-lenis-prevent>
           <nav className="tanvox-layout-navbar-menu-links" aria-label="Mobile">
             {MOBILE_MENU_LINKS.map((item) => (
               <a

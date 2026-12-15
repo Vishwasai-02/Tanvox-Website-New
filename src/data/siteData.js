@@ -39,9 +39,18 @@ export const MOBILE_MENU_LINKS = PRIMARY_NAV_LINKS.map((item, i) => ({
 }));
 
 export const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: '#' },
-  { label: 'Instagram', href: '#' },
-  { label: 'X', footerLabel: 'X / Twitter', href: '#' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/tanvox-technologies',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/tanvox_technologies',
+  },
+  {
+    label: 'X',
+    href: 'https://x.com/tanvox2025',
+  },
 ];
 
 export const FOOTER_COLUMNS = [

@@ -77,7 +77,7 @@
 .tanvox-about-about-hero-hero-title .tanvox-about-about-hero-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.16em;
   margin-bottom: -0.06em;
 }
 .tanvox-about-about-hero-hero-title .tanvox-about-about-hero-line-in {
@@ -115,7 +115,7 @@
 /* ---------- About Hero ---------- */
 .tanvox-about-about-hero-page-hero {
   position: relative;
-  padding: clamp(130px, 15vw, 190px) 0 clamp(40px, 5vw, 64px);
+  padding: clamp(130px, 1vw, 190px) 0 clamp(40px, 5vw, 64px);
   overflow: hidden;
 }
 

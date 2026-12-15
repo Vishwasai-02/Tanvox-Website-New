@@ -8,6 +8,29 @@ import './Footer.css';
 
 const LETTERS = ['T', 'A', 'N', 'V', 'O', 'X'];
 
+// Clean, minimal icons for the social links, picked by the link's label in SOCIAL_LINKS
+const SOCIAL_ICONS = {
+  LinkedIn: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  ),
+  Instagram: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <path d="M16 11.4a4 4 0 1 1-3.4-3.4 4 4 0 0 1 3.4 3.4z" />
+      <path d="M17.5 6.5h.01" />
+    </svg>
+  ),
+  X: (
+    <svg viewBox="0 0 24 24" className="is-solid" aria-hidden="true">
+      <path d="M18.2 2.3h3.3l-7.2 8.3L22.8 21.7h-6.6l-5.2-6.8-5.9 6.8H1.8l7.7-8.8L1.4 2.3h6.8l4.7 6.2 5.3-6.2zm-1.2 17.4h1.8L7.1 4.2H5.1L17 19.7z" />
+    </svg>
+  ),
+};
+
 export function Footer() {
   const location = useLocation();
   const footWordRef = useRef(null);
@@ -74,6 +97,7 @@ export function Footer() {
     <footer className="tanvox-layout-footer-footer">
       <div className="tanvox-layout-footer-container">
         <div className="tanvox-layout-footer-foot-top">
+          {/* Column 1: branding */}
           <div className="tanvox-layout-footer-foot-brand">
             <img
               className="tanvox-layout-footer-foot-logo"
@@ -90,35 +114,47 @@ export function Footer() {
               Secure software, AI and digital products for ambitious teams.
             </p>
           </div>
-          <div className="tanvox-layout-footer-foot-cols">
-            {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title}>
-                <h4>{col.title}</h4>
-                {col.links.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.to}
-                    onClick={(e) => handleNavClick(e, item.to)}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            ))}
-            <div>
-              <h4>Connect</h4>
+
+          {/* Column 2: connect */}
+          <div className="tanvox-layout-footer-foot-col">
+            <h4>Connect</h4>
+            <div className="tanvox-layout-footer-foot-social">
               {SOCIAL_LINKS.map((social) => (
-                <a key={social.label} href={social.href}>
-                  {social.footerLabel || social.label}
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  title={social.label}
+                  {...(social.href && social.href !== '#'
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                >
+                  {SOCIAL_ICONS[social.label] || social.label.charAt(0)}
                 </a>
               ))}
-              <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
-              <a href={SITE_META.phoneHref}>{SITE_META.phone}</a>
-              <a href={SITE_META.mapLink} target="_blank" rel="noopener noreferrer">
-                Madhapur, Hyderabad
-              </a>
             </div>
+            <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
+            <a href={SITE_META.phoneHref}>{SITE_META.phone}</a>
+            <a href={SITE_META.mapLink} target="_blank" rel="noopener noreferrer">
+              Madhapur, Hyderabad
+            </a>
           </div>
+
+          {/* Columns 3 and 4: Services and Company, from FOOTER_COLUMNS */}
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title} className="tanvox-layout-footer-foot-col">
+              <h4>{col.title}</h4>
+              {col.links.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.to}
+                  onClick={(e) => handleNavClick(e, item.to)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          ))}
         </div>
 
         <div ref={footWordRef} className="tanvox-layout-footer-foot-word" aria-hidden="true">
