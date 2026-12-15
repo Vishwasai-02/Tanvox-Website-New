@@ -1,0 +1,582 @@
+.tanvox-industries-case-studies {
+  padding: clamp(64px, 8vw, 104px) var(--pad);
+  color: var(--text);
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse at 92% 5%, rgba(91, 124, 255, 0.08), transparent 35%),
+    var(--bg);
+}
+
+.tanvox-industries-case-studies-container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.tanvox-industries-case-studies-header {
+  max-width: 720px;
+  margin: 0 auto clamp(36px, 4vw, 52px);
+  text-align: center;
+}
+
+.tanvox-industries-case-studies-header h2 {
+  display: inline-block;
+  color: var(--text);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.tanvox-industries-case-studies-header p {
+  max-width: 660px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.tanvox-industries-case-studies-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.tanvox-industries-case-study-card {
+  --case-accent: var(--red-2);
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 22px);
+  min-height: 300px;
+  padding: clamp(16px, 2vw, 24px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    translate 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease);
+}
+
+.tanvox-industries-case-study-card:hover {
+  translate: 0 -4px;
+  border-color: var(--line-2);
+  background: var(--surface-2);
+}
+
+.tanvox-industries-case-study-card:focus-visible {
+  outline: 2px solid var(--red-2);
+  outline-offset: 3px;
+}
+
+.tanvox-industries-case-study-card.tanvox-industries-case-study-reversed {
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+}
+
+.tanvox-industries-case-study-reversed .tanvox-industries-case-study-image {
+  order: 2;
+}
+
+.tanvox-industries-case-study-image {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+
+.tanvox-industries-case-study-image::after {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent, rgba(6, 7, 11, 0.58));
+  content: '';
+}
+
+.tanvox-industries-case-study-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tanvox-industries-case-study-card:hover .tanvox-industries-case-study-image img {
+  transform: scale(1.035);
+}
+
+.tanvox-industries-case-study-category {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--red-deep);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tanvox-industries-case-study-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tanvox-industries-case-study-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tanvox-industries-case-study-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--case-accent) 30%, transparent);
+  border-radius: 12px;
+  color: var(--case-accent);
+  background: color-mix(in srgb, var(--case-accent) 12%, var(--surface));
+}
+
+.tanvox-industries-case-study-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tanvox-industries-case-study-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tanvox-industries-case-study-metrics li {
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--case-accent) 30%, transparent);
+  border-radius: 999px;
+  color: var(--case-accent);
+  background: color-mix(in srgb, var(--case-accent) 10%, var(--surface));
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tanvox-industries-case-study-metrics li span {
+  margin-right: 2px;
+}
+
+.tanvox-industries-case-study-copy h3 {
+  color: var(--text);
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tanvox-industries-case-study-subtitle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.tanvox-industries-case-study-description {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.tanvox-industries-case-study-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tanvox-industries-case-study-technologies li {
+  padding: 4px 7px;
+  border: 1px solid var(--line-2);
+  border-radius: 5px;
+  color: var(--muted);
+  background: var(--surface-2);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.tanvox-industries-case-study-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--red-2);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: gap 0.25s ease;
+}
+
+.tanvox-industries-case-study-link:hover {
+  gap: 15px;
+}
+
+.tanvox-industries-case-study-link span {
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.tanvox-industries-case-study-dialog {
+  --case-accent: var(--red-2);
+
+  width: min(1080px, calc(100vw - 32px));
+  height: min(88vh, 840px);
+  max-width: none;
+  max-height: min(88vh, 840px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+  font-family: var(--font);
+}
+
+.tanvox-industries-case-study-dialog::backdrop {
+  background: rgba(3, 4, 8, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.tanvox-industries-case-study-dialog-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.tanvox-industries-case-study-dialog-close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--surface-2);
+  transition:
+    color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.tanvox-industries-case-study-dialog-close:hover {
+  border-color: var(--red-2);
+  color: var(--red-2);
+}
+
+.tanvox-industries-case-study-dialog-close:focus-visible {
+  outline: 2px solid var(--red-2);
+  outline-offset: 3px;
+}
+
+.tanvox-industries-case-study-dialog-close svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.tanvox-industries-case-study-dialog-image {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.tanvox-industries-case-study-dialog-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(6, 7, 11, 0.66));
+  content: '';
+}
+
+.tanvox-industries-case-study-dialog-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tanvox-industries-case-study-dialog-image > span {
+  position: absolute;
+  z-index: 1;
+  bottom: 24px;
+  left: 24px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tanvox-industries-case-study-dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: clamp(30px, 4vw, 48px);
+  scrollbar-color: var(--line-2) var(--surface);
+  scrollbar-width: thin;
+}
+
+.tanvox-industries-case-study-dialog-eyebrow {
+  padding-right: 40px;
+  color: var(--red-2);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tanvox-industries-case-study-dialog-body h2 {
+  margin-top: 8px;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.tanvox-industries-case-study-dialog-description {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.tanvox-industries-case-study-dialog-body h3 {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.tanvox-industries-case-study-dialog-results,
+.tanvox-industries-case-study-dialog-details,
+.tanvox-industries-case-study-dialog-capabilities,
+.tanvox-industries-case-study-dialog-workflow,
+.tanvox-industries-case-study-dialog-stack {
+  margin-top: 24px;
+}
+
+.tanvox-industries-case-study-dialog-results > p,
+.tanvox-industries-case-study-dialog-details p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.tanvox-industries-case-study-dialog-results .tanvox-industries-case-study-metrics {
+  justify-content: flex-start;
+  margin-bottom: 9px;
+}
+
+.tanvox-industries-case-study-dialog-details {
+  display: grid;
+  gap: 18px;
+}
+
+.tanvox-industries-case-study-dialog-capabilities ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.tanvox-industries-case-study-dialog-capabilities li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.tanvox-industries-case-study-dialog-capabilities li::before {
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red-2);
+  content: '';
+}
+
+.tanvox-industries-case-study-dialog-workflow ol {
+  display: grid;
+  gap: 10px;
+  counter-reset: case-step;
+}
+
+.tanvox-industries-case-study-dialog-workflow li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.tanvox-industries-case-study-dialog-workflow li span {
+  color: var(--red-2);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.tanvox-industries-case-study-dialog-stack .tanvox-industries-case-study-technologies {
+  margin-top: 0;
+}
+
+@media (max-width: 800px) {
+  .tanvox-industries-case-studies-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tanvox-industries-case-study-card,
+  .tanvox-industries-case-study-card.tanvox-industries-case-study-reversed {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 20px;
+    min-height: 0;
+    padding: clamp(16px, 3vw, 24px);
+  }
+
+  .tanvox-industries-case-study-card.tanvox-industries-case-study-reversed {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+  }
+
+  .tanvox-industries-case-study-reversed .tanvox-industries-case-study-image {
+    order: 2;
+  }
+
+  .tanvox-industries-case-study-image {
+    min-height: 200px;
+  }
+
+  .tanvox-industries-case-study-top {
+    margin-bottom: 12px;
+  }
+
+  .tanvox-industries-case-study-dialog-content {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+}
+
+@media (max-width: 560px) {
+  .tanvox-industries-case-study-card,
+  .tanvox-industries-case-study-card.tanvox-industries-case-study-reversed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .tanvox-industries-case-study-reversed .tanvox-industries-case-study-image {
+    order: 0;
+  }
+
+  .tanvox-industries-case-study-image {
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
+
+  .tanvox-industries-case-studies {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .tanvox-industries-case-studies-header {
+    margin-bottom: 36px;
+  }
+
+  .tanvox-industries-case-study-top {
+    align-items: flex-start;
+  }
+
+  .tanvox-industries-case-study-metrics {
+    justify-content: flex-end;
+  }
+
+  .tanvox-industries-case-study-dialog {
+    width: calc(100vw - 20px);
+    height: calc(100vh - 20px);
+    height: calc(100dvh - 20px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px;
+  }
+
+  .tanvox-industries-case-study-dialog-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 220px minmax(0, 1fr);
+  }
+
+  .tanvox-industries-case-study-dialog-image {
+    height: 220px;
+  }
+
+  .tanvox-industries-case-study-dialog-body {
+    padding: 24px 20px;
+  }
+
+  .tanvox-industries-case-study-dialog-capabilities ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tanvox-industries-case-study-dialog-close {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tanvox-industries-case-study-image img,
+  .tanvox-industries-case-study-link,
+  .tanvox-industries-case-study-card {
+    transition: none;
+  }
+
+  .tanvox-industries-case-study-card:hover {
+    translate: none;
+  }
+}

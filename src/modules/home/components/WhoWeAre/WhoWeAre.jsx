@@ -66,8 +66,8 @@ export function WhoWeAre() {
       <div className="tanvox-home-who-we-are-container">
         <div className="tanvox-home-who-we-are-who-top">
           <div className="tanvox-home-who-we-are-who-intro">
-            <SectionLabel index="01" label="Who we are" />
-            <h2 className="tanvox-home-who-we-are-h2 tanvox-home-who-we-are-reveal">
+            <SectionLabel  label="Who we are" /> 
+            <h2 className="tanvox-home-who-we-are-h2 S-home-who-we-are-reveal">
               A technology partner built on <em className="tanvox-home-who-we-are-serif">people, craft and security.</em>
             </h2>
           </div>

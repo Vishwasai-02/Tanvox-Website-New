@@ -7,7 +7,6 @@ import { WhoWeAre } from '../components/WhoWeAre/WhoWeAre';
 import { Services } from '../components/Services/Services';
 import { ProductsShowcase } from '../components/ProductsShowcase/ProductsShowcase';
 import { WhyTanvox } from '../components/WhyTanvox/WhyTanvox';
-import { CollaborationsStrip } from '../components/CollaborationsStrip/CollaborationsStrip';
 import { TechStack } from '../components/TechStack/TechStack';
 import { Testimonials } from '../components/Testimonials/Testimonials';
 import { Faq } from '../components/Faq/Faq';
@@ -29,9 +28,8 @@ export function Home() {
       <MarqueeBand items={CAPABILITIES_MARQUEE} ariaLabel="Capabilities" speed={1} />
       <WhoWeAre />
       <Services />
-      <ProductsShowcase />
       <WhyTanvox />
-      <CollaborationsStrip />
+      <ProductsShowcase />
       <TechStack />
       <Testimonials />
       <Faq />

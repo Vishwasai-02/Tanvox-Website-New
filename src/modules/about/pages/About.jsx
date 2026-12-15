@@ -10,6 +10,7 @@ import { AboutStats } from '../components/AboutStats/AboutStats';
 import { LeadershipTeam } from '../components/LeadershipTeam/LeadershipTeam';
 import { AboutCta } from '../components/AboutCta/AboutCta';
 import './About.css';
+import { ContactMap } from '../components/ContactMap/ContactMap';
 
 export function About() {
   const pageRef = useRef(null);
@@ -32,6 +33,7 @@ export function About() {
       <AboutStats />
       <LeadershipTeam />
       <MarqueeBand items={TAGLINE_MARQUEE} ariaLabel="Tagline" speed={0.8} />
+      <ContactMap />
       <AboutCta />
     </div>
   );

@@ -24,7 +24,7 @@ export function MissionVision() {
   return (
     <section ref={sectionRef} className="tanvox-about-mission-vision-mvv-section tanvox-about-mission-vision-section-sm">
       <div className="tanvox-about-mission-vision-container">
-        <SectionLabel index="02" label="What drives us" />
+        <SectionLabel label="What drives us" />
         <div className="tanvox-about-mission-vision-mvv">
           {MVV_CARDS.map((card) => (
             <article

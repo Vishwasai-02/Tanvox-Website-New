@@ -4,7 +4,6 @@ import { About } from '../../modules/about/pages/About';
 import Services from '../../modules/Services/pages/Services';
 import ServiceDetail from '../../modules/Services/pages/ServiceDetail';
 import { Industries } from '../../modules/industries/pages/Industries';
-import { IndustryDetail } from '../../modules/industries/pages/IndustryDetail';
 import { Products } from '../../modules/products/pages/Products';
 import { ProductDetail } from '../../modules/products/pages/ProductDetail';
 import { Careers } from '../../modules/careers/pages/Careers';
@@ -19,7 +18,6 @@ export function AppRouter() {
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/industries" element={<Industries />} />
-      <Route path="/industries/:slug" element={<IndustryDetail />} />
       <Route path="/products" element={<Products />} />
       <Route path="/products/:slug" element={<ProductDetail />} />
       <Route path="/services" element={<Services />} />

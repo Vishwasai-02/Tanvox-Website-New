@@ -6,7 +6,7 @@ import { PRODUCTS } from '../../../products/data/productsData';
 export function ProductsShowcase() {
   return (
     <div id="products">
-      <Section eyebrow="(03) Products" title="Products we build and own" lead="We run what we build, so you get engineers who know products from the inside.">
+      <Section eyebrow="Products" title="Products we build and own" lead="We run what we build, so you get engineers who know products from the inside.">
         <div className="tanvox-pg-grid tanvox-pg-grid-4">
           {PRODUCTS.map((p) => (
             <SiteLink key={p.slug} to={`/products/${p.slug}`} className="tanvox-pg-card">

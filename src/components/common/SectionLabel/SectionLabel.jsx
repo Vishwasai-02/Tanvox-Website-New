@@ -12,7 +12,7 @@ export function SectionLabel({ index, label, center = false, reveal = true, clas
 
   return (
     <div className={classes}>
-      <span>({index})</span> {label}
+      {index && <span>({index})</span>} {label}
     </div>
   );
 }

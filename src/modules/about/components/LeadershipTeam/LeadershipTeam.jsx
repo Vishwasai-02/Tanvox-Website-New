@@ -26,7 +26,7 @@ export function LeadershipTeam() {
       <div className="tanvox-about-leadership-team-container">
         <div className="tanvox-about-leadership-team-team-head">
           <div>
-            <SectionLabel index="04" label="Leadership" />
+            <SectionLabel label="Leadership" />
             <h2 className="tanvox-about-leadership-team-h2 tanvox-about-leadership-team-reveal">
               The people <em className="tanvox-about-leadership-team-serif">behind the work.</em>
             </h2>

@@ -109,7 +109,7 @@ export function Services() {
       <div className="tanvox-home-services-container">
         <div className="tanvox-home-services-svc-head">
           <div>
-            <SectionLabel index="02" label="What we do" />
+            <SectionLabel label="What we do" />
             <h2 className="tanvox-home-services-h2 tanvox-home-services-reveal">
               Every service your product needs, <em className="tanvox-home-services-serif">under one roof.</em>
             </h2>

@@ -1,0 +1,101 @@
+.tanvox-products-product-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(16px, 2vw, 24px);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.tanvox-products-product-slide-image-wrap {
+  min-width: 0;
+  aspect-ratio: 1.35;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.tanvox-products-product-slide-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.tanvox-products-product-slide:hover .tanvox-products-product-slide-image {
+  transform: scale(1.025);
+}
+
+.tanvox-products-product-slide-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 24px 24px 0;
+}
+
+.tanvox-products-product-slide-status {
+  margin: 0;
+  color: var(--red-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tanvox-products-product-slide-heading {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.tanvox-products-product-slide-line {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.7;
+}
+
+.tanvox-products-product-slide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.tanvox-products-product-slide-btn:hover,
+.tanvox-products-product-slide-btn:focus-visible {
+  border-color: var(--red-2);
+  background: var(--red);
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .tanvox-products-product-slide {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .tanvox-products-product-slide-image-wrap {
+    aspect-ratio: 1.55;
+  }
+
+  .tanvox-products-product-slide-content {
+    padding: 20px 8px 10px;
+  }
+}

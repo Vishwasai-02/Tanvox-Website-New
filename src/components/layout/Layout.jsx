@@ -43,9 +43,7 @@ export function Layout({ children }) {
 
   return (
     <>
-      <a className="tanvox-pg-skip" href="#main-content">
-        Skip to content
-      </a>
+    
       <Loader />
       <div className="tanvox-app-scroll-progress" aria-hidden="true">
         <i ref={progressBarRef} />
