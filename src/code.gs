@@ -1,6 +1,7 @@
 /**
  * Tanvox Technologies: saves website form submissions into Google Sheets.
  *
+ *   home-enquiry       ->  "Enquiries" sheet
  *   partner            ->  "Collaboration" sheet
  *   career-application ->  "Career" sheet
  *   start-project      ->  "Projects" sheet
@@ -16,6 +17,16 @@ const NOTIFY_EMAIL = ''; // optional: put an email here to get a mail for every 
 
 // [column heading, field name sent by the website]
 const FORMS = {
+  'home-enquiry': {
+    sheet: 'Enquiries',
+    columns: [
+      ['Interested in', 'interests'],
+      ['Name', 'name'],
+      ['Email', 'email'],
+      ['Company', 'company'],
+      ['Project', 'project'],
+    ],
+  },
   'partner': {
     sheet: 'Collaboration',
     columns: [
@@ -192,6 +203,7 @@ function authorize() {
 /** Test from the editor: adds one fake row to each sheet. */
 function testAll() {
   const samples = {
+    'home-enquiry': { name: 'Test User', email: 'test@example.com', company: 'Test Co', project: 'Test', interests: 'Web app, AI & Automation' },
     'partner': { company: 'Test Co', name: 'Test User', email: 'test@example.com', type: 'Technology', message: 'Hello', consent: true },
     'career-application': { name: 'Test User', email: 'test@example.com', phone: '9999999999', role: 'General application', experience: '2', link: 'https://example.com', consent: true },
     'start-project': { name: 'Test User', email: 'test@example.com', phone: '9999999999', service: 'Not sure', projectType: 'New product', description: 'Test', timeline: 'Not sure yet', budget: 'Not sure yet', consent: true },
