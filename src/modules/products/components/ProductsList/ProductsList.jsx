@@ -16,6 +16,7 @@ const DOCK_ITEMS = [
 export function ProductsList() {
   const sectionRef = useRef(null);
   const [activeId, setActiveId] = useState(PRODUCTS[0]?.slug || 'rennto');
+  const [showDock, setShowDock] = useState(false);
   const { scrollToTarget } = useMotion();
 
   useLayoutEffect(() => {
@@ -46,6 +47,14 @@ export function ProductsList() {
         )
       );
 
+      const dockTrigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top 95%',
+        end: 'bottom 88%',
+        onToggle: (self) => setShowDock(self.isActive),
+      });
+      setShowDock(dockTrigger.isActive);
+
       const activeTriggers = PRODUCTS.map((product) =>
         ScrollTrigger.create({
           trigger: `#product-${product.slug}`,
@@ -59,6 +68,7 @@ export function ProductsList() {
 
       return () => {
         revealTweens.forEach((t) => t.kill());
+        dockTrigger.kill();
         activeTriggers.forEach((t) => t.kill());
       };
     });
@@ -88,11 +98,16 @@ export function ProductsList() {
           ))}
         </div>
 
-        <nav className="tanvox-products-dock" aria-label="Product sections">
+        <nav
+          className={`tanvox-products-dock${showDock ? ' is-visible' : ''}`}
+          aria-label="Product sections"
+          aria-hidden={!showDock}
+        >
           {DOCK_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
+              tabIndex={showDock ? 0 : -1}
               className={`tanvox-products-dock-pill${activeId === item.id ? ' is-active' : ''}`}
               onClick={() => {
                 setActiveId(item.id);

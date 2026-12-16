@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { Observer } from 'gsap/Observer';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '../../../../components/common/Button/Button';
-import { Section, SiteLink } from '../../../../components/shared/PageKit/PageKit';
 import { PRODUCTS } from '../../../products/data/productsData';
 import './ProductsShowcase.css';
 
@@ -23,7 +22,7 @@ export function ProductsShowcase() {
   const stageRef = useRef(null);
   const detailsRef = useRef(null);
   const activeIndexRef = useRef(0);
-  const selectRef = useRef(() => { });
+  const selectRef = useRef(() => {});
   const [activeIndex, setActiveIndex] = useState(0);
   const activeProduct = SHOWCASE_PRODUCTS[activeIndex];
 
@@ -47,9 +46,9 @@ export function ProductsShowcase() {
           xPercent: distance * 82 - 50,
           yPercent: -50,
           scale: distance === 0 ? 1 : 0.78,
-          autoAlpha: distance === 0 ? 1 : visible ? 0.54 : 0,
+          autoAlpha: distance === 0 ? 1 : visible ? 0.56 : 0,
           zIndex: distance === 0 ? 3 : visible ? 2 : 1,
-          duration: prefersReducedMotion ? 0 : 0.8,
+          duration: prefersReducedMotion ? 0 : 0.75,
           ease: 'power3.inOut',
           overwrite: true,
         };
@@ -58,8 +57,18 @@ export function ProductsShowcase() {
       });
     };
 
-    const select = (index) => {
+    const autoplay = prefersReducedMotion
+      ? null
+      : gsap.delayedCall(2, () => {
+          selectRef.current((activeIndexRef.current + 1) % count, false);
+        }).repeat(-1);
+    autoplay?.pause();
+
+    const select = (index, resetTimer = true) => {
       const next = gsap.utils.wrap(0, count, index);
+      if (resetTimer && autoplay) {
+        autoplay.restart(true);
+      }
       if (next === activeIndexRef.current) return;
 
       activeIndexRef.current = next;
@@ -70,27 +79,20 @@ export function ProductsShowcase() {
     selectRef.current = select;
     positionCards(activeIndexRef.current, true);
 
-    const autoplay = prefersReducedMotion
-      ? null
-      : gsap.delayedCall(2, () => {
-        selectRef.current((activeIndexRef.current + 1) % count);
-      }).repeat(-1);
-    autoplay?.pause();
-
     const handleScroll = (direction) => {
       if (scrollCooldown) return;
-      selectRef.current(activeIndexRef.current + direction);
-      scrollCooldown = gsap.delayedCall(0.55, () => {
+      selectRef.current(activeIndexRef.current + direction, true);
+      scrollCooldown = gsap.delayedCall(0.45, () => {
         scrollCooldown = undefined;
       });
     };
 
     const observer = Observer.create({
-      target: stage.querySelector('.tanvox-home-products-showcase-cards'),
+      target: stage.querySelector('.tanvox-home-products-showcase-carousel'),
       type: 'wheel,touch',
       onDown: () => handleScroll(1),
       onUp: () => handleScroll(-1),
-      tolerance: 24,
+      tolerance: 12,
       preventDefault: false,
     });
 
@@ -98,17 +100,17 @@ export function ProductsShowcase() {
       trigger: stage,
       start: 'top bottom',
       end: 'bottom top',
-      onToggle: (self) => (self.isActive ? autoplay?.play() : autoplay?.pause()),
+      onToggle: (self) => (self.isActive ? autoplay?.restart(true) : autoplay?.pause()),
     });
 
-    if (visibilityTrigger.isActive) autoplay?.play();
+    if (visibilityTrigger.isActive) autoplay?.restart(true);
 
     return () => {
       observer.kill();
       visibilityTrigger.kill();
       autoplay?.kill();
       scrollCooldown?.kill();
-      selectRef.current = () => { };
+      selectRef.current = () => {};
     };
   }, []);
 
@@ -117,23 +119,33 @@ export function ProductsShowcase() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tween = gsap.fromTo(
       detailsRef.current,
-      { autoAlpha: 0, y: prefersReducedMotion ? 0 : 16 },
-      { autoAlpha: 1, y: 0, duration: prefersReducedMotion ? 0 : 0.45, ease: 'power2.out' }
+      { autoAlpha: 0, y: prefersReducedMotion ? 0 : 14 },
+      { autoAlpha: 1, y: 0, duration: prefersReducedMotion ? 0 : 0.42, ease: 'power2.out' }
     );
     return () => tween.kill();
   }, [activeIndex]);
 
   return (
-    <div id="products">
-      <Section
-        eyebrow="Products"
-        title="Products we build and own"
-        lead="We run what we build, so you get engineers who know products from the inside."
-      >
-        <div
-          ref={stageRef}
-          className="tanvox-home-products-showcase"
-        >
+    <section id="products" className="tanvox-home-products-showcase-section">
+      <div className="tanvox-pg-container">
+        <header className="tanvox-home-products-showcase-head">
+          <div className="tanvox-home-products-showcase-head-copy">
+            <span className="tanvox-pg-eyebrow">Products</span>
+            <h2 className="tanvox-pg-h2">
+              Products we <em className="tanvox-home-products-showcase-em">build and own</em>
+            </h2>
+            <p className="tanvox-pg-lead">
+              We run what we build, so you get engineers who know products from the inside.
+            </p>
+          </div>
+          <div className="tanvox-home-products-showcase-head-cta">
+            <Button to="/products" variant="ghost">
+              See all products
+            </Button>
+          </div>
+        </header>
+
+        <div ref={stageRef} className="tanvox-home-products-showcase">
           <div className="tanvox-home-products-showcase-carousel">
             <ul className="tanvox-home-products-showcase-cards" aria-label="Select a product">
               {SHOWCASE_PRODUCTS.map((product, index) => (
@@ -141,30 +153,29 @@ export function ProductsShowcase() {
                   <button
                     className="tanvox-home-products-showcase-card-button"
                     type="button"
+                    data-product={product.slug}
                     aria-label={`Show ${product.name} details`}
                     aria-pressed={index === activeIndex}
-                    onClick={() => selectRef.current(index)}
+                    onClick={() => selectRef.current(index, true)}
                   >
                     <span className="tanvox-home-products-showcase-card-image">
                       <img src={product.showcaseImage} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
                     </span>
                     <span className="tanvox-home-products-showcase-card-caption">
-                      <span>Product {String(index + 1).padStart(2, '0')}</span>
                       <strong>{product.name}</strong>
                     </span>
                   </button>
                 </li>
               ))}
             </ul>
-
           </div>
 
           <article className="tanvox-home-products-showcase-details" ref={detailsRef}>
-            <p className="tanvox-home-products-showcase-index">
-              {String(activeIndex + 1).padStart(2, '0')} <span>/</span>{' '}
-              {String(SHOWCASE_PRODUCTS.length).padStart(2, '0')}
-              {activeProduct.status && <span className="tanvox-home-products-showcase-status">{activeProduct.status}</span>}
-            </p>
+            {activeProduct.status && (
+              <p className="tanvox-home-products-showcase-index">
+                <span className="tanvox-home-products-showcase-status">{activeProduct.status}</span>
+              </p>
+            )}
             <h3>{activeProduct.name}</h3>
             <p className="tanvox-home-products-showcase-promise">
               {activeProduct.promise || activeProduct.line}
@@ -174,20 +185,19 @@ export function ProductsShowcase() {
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-            <SiteLink
-              to={`/products/${activeProduct.slug}`}
-              className="tanvox-home-products-showcase-link"
-            >
-              Explore {activeProduct.name} <span aria-hidden="true">↗</span>
-            </SiteLink>
+            {activeProduct.site && (
+              <a
+                href={activeProduct.site.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tanvox-home-products-showcase-link"
+              >
+                Explore {activeProduct.name} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </article>
         </div>
-        <div className="tanvox-pg-actions">
-          <Button to="/products" variant="ghost">
-            See all products
-          </Button>
-        </div>
-      </Section>
-    </div>
+      </div>
+    </section>
   );
 }

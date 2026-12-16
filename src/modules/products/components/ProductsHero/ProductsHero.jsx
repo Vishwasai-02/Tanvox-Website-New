@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useMotion } from '../../../../app/providers/MotionProvider';
 import './ProductsHero.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,7 +12,7 @@ const ORBIT_CARDS = [
     rxFactor: 0.92,
     ryFactor: 0.95,
     deckX: -54,
-    deckY: 132,
+    deckY: 148,
     deckRot: -11,
     deckZ: 1,
     type: 'metric',
@@ -28,13 +27,13 @@ const ORBIT_CARDS = [
     rxFactor: 0.95,
     ryFactor: 0.95,
     deckX: -27,
-    deckY: 126,
+    deckY: 142,
     deckRot: -5.5,
     deckZ: 2,
     type: 'image',
     image: '/assets/Products/TXPathwing.jpg',
     tag: 'LMS · LXP · Live',
-    title: 'TXpathwing',
+    title: 'TX-Pathwing',
     accent: 'blue',
   },
   {
@@ -43,7 +42,7 @@ const ORBIT_CARDS = [
     rxFactor: 0.92,
     ryFactor: 1.08,
     deckX: 0,
-    deckY: 122,
+    deckY: 138,
     deckRot: 0,
     deckZ: 5,
     type: 'dark-image',
@@ -58,13 +57,13 @@ const ORBIT_CARDS = [
     rxFactor: 1.04,
     ryFactor: 0.88,
     deckX: 27,
-    deckY: 126,
+    deckY: 142,
     deckRot: 5.5,
     deckZ: 4,
     type: 'image',
     image: '/assets/Products/Rennto.jpeg',
     tag: 'Owners & Tenants',
-    title: 'Rennto',
+    title: 'RennTO',
     accent: 'violet',
   },
   {
@@ -73,7 +72,7 @@ const ORBIT_CARDS = [
     rxFactor: 1.02,
     ryFactor: 0.88,
     deckX: 54,
-    deckY: 132,
+    deckY: 148,
     deckRot: 11,
     deckZ: 3,
     type: 'pill-card',
@@ -84,16 +83,8 @@ const ORBIT_CARDS = [
   },
 ];
 
-const HERO_PILLS = [
-  { label: 'Rennto', target: '#product-rennto' },
-  { label: 'TXpathwing', target: '#product-txpathwing' },
-  { label: 'Uniflue', target: '#product-uniflue' },
-  { label: 'Custom products', target: '#custom-products' },
-];
-
 export function ProductsHero() {
   const heroRef = useRef(null);
-  const { scrollToTarget } = useMotion();
 
   useLayoutEffect(() => {
     const hero = heroRef.current;
@@ -104,7 +95,6 @@ export function ProductsHero() {
     mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
       const cards = gsap.utils.toArray('.tanvox-products-hero-card', hero);
       const header = hero.querySelector('.tanvox-products-hero-center');
-      const dock = hero.querySelector('.tanvox-products-hero-pills');
 
       const getRadii = () => ({
         rx: Math.min(window.innerWidth * 0.36, 510),
@@ -127,7 +117,7 @@ export function ProductsHero() {
 
           const x = gsap.utils.interpolate(orbitX, cfg.deckX, deckBlend);
           const y = gsap.utils.interpolate(orbitY, cfg.deckY, deckBlend);
-          const scale = gsap.utils.interpolate(1, 0.68, orbitEase);
+          const scale = gsap.utils.interpolate(1, 0.66, orbitEase);
           const rotation = gsap.utils.interpolate(0, cfg.deckRot, deckBlend);
 
           gsap.set(card, {
@@ -145,8 +135,7 @@ export function ProductsHero() {
       };
 
       applyOrbitState(0);
-      gsap.set(header, { y: -16 });
-      gsap.set(dock, { autoAlpha: 0, y: 18 });
+      gsap.set(header, { y: -24 });
 
       const floatTweens = cards.map((card, i) =>
         gsap.to(card.querySelector('.tanvox-products-hero-card-inner'), {
@@ -181,9 +170,7 @@ export function ProductsHero() {
           onUpdate: () => applyOrbitState(proxy.p),
         },
         0
-      )
-        .to(header, { y: -108, duration: 0.45, ease: 'power2.inOut' }, 0.42)
-        .to(dock, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power2.out' }, 0.68);
+      ).to(header, { y: -146, duration: 0.48, ease: 'power2.inOut' }, 0.38);
 
       return () => {
         floatTweens.forEach((t) => t.kill());
@@ -281,18 +268,6 @@ export function ProductsHero() {
           ))}
         </div>
 
-        <nav className="tanvox-products-hero-pills" aria-label="Jump to product">
-          {HERO_PILLS.map((item) => (
-            <button
-              key={item.target}
-              type="button"
-              className="tanvox-products-hero-pill"
-              onClick={() => scrollToTarget(item.target)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
       </div>
     </section>
   );

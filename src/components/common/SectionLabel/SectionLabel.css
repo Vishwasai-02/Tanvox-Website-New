@@ -13,7 +13,7 @@
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--muted);
+  color: var(--red-2);
   margin-bottom: 28px;
 }
 
@@ -35,11 +35,11 @@
 
 :is(.tanvox-about-core-values-light, .tanvox-home-process-light)
   .tanvox-common-section-label-section-label {
-  color: var(--ink-muted);
+  color: var(--red-2);
 }
 
 :is(.tanvox-about-core-values-light, .tanvox-home-process-light)
   .tanvox-common-section-label-section-label
   span {
-  color: var(--red);
+  color: var(--red-2);
 }
