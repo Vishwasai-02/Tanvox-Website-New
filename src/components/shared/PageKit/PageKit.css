@@ -58,7 +58,7 @@
 }
 
 .tanvox-pg-h2 {
-  font-size: clamp(28px, 3.8vw, 46px);
+  font-size: clamp(2.3rem, 5.6vw, 4.8rem);
   font-weight: 650;
   line-height: 1.12;
   letter-spacing: -0.03em;
