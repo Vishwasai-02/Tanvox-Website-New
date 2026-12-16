@@ -7,10 +7,10 @@ export const SITE_META = {
   phoneHref: 'tel:+919676507387',
   address:
     '3rd Floor, Plot No. 305, Ayyappa Society Main Road, SBH Officers Colony, Mega Hills, Madhapur, Hyderabad, Telangana 500081',
-  mapEmbed:
-    'https://www.google.com/maps?q=Ayyappa+Society+Main+Road+Madhapur+Hyderabad+500081&output=embed',
-  mapLink:
-    'https://www.google.com/maps/search/?api=1&query=Ayyappa+Society+Main+Road+Madhapur+Hyderabad+500081',
+ mapEmbed:
+  'https://www.google.com/maps?q=Tanvox+Technologies%2C+3rd+Floor%2C+Plot+No.+305%2C+Ayyappa+Society+Main+Road%2C+SBH+Officers+Colony%2C+Mega+Hills%2C+Madhapur%2C+Hyderabad%2C+Telangana+500081&z=17&output=embed',
+mapLink:
+  'https://www.google.com/maps/search/?api=1&query=Tanvox+Technologies%2C+3rd+Floor%2C+Plot+No.+305%2C+Ayyappa+Society+Main+Road%2C+SBH+Officers+Colony%2C+Mega+Hills%2C+Madhapur%2C+Hyderabad%2C+Telangana+500081',
   logo: '/assets/logo-dark.png',
 };
 

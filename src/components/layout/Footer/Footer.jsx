@@ -136,7 +136,7 @@ export function Footer() {
             <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
             <a href={SITE_META.phoneHref}>{SITE_META.phone}</a>
             <a href={SITE_META.mapLink} target="_blank" rel="noopener noreferrer">
-              Madhapur, Hyderabad
+             3rd Floor, Plot No. 305, Ayyappa Society Main Road, SBH Officers Colony, Mega Hills, Madhapur, Hyderabad, Telangana 500081
             </a>
           </div>
 
