@@ -12,7 +12,7 @@ export function IndustriesCta() {
       <CtaBand
         title="Tell us about your sector"
         primary={{ label: 'Start Project', to: '/get-a-quote' }}
-        secondary={{ label: 'Contact us', to: '/contact' }}
+       
       />
     </div>
   );

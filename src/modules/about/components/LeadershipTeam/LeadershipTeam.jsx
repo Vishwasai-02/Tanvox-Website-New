@@ -6,6 +6,21 @@ import { SectionLabel } from '../../../../components/common/SectionLabel/Section
 import { LEADERSHIP_TEAM } from '../../data/aboutData';
 import './LeadershipTeam.css';
 
+// Where the face should sit inside every photo card (percent of the card).
+const TARGET = { x: 50, y: 45 };
+
+// Zooms in on the face (photoFocus = where the face is now, in % of the card) and moves it to TARGET.
+// With no photoZoom the photo is simply cropped to fill the card.
+function photoStyle(member) {
+  const zoom = member.photoZoom || 1;
+  const focus = member.photoFocus || TARGET;
+  if (zoom <= 1) return { objectPosition: `${focus.x}% ${focus.y}%` };
+  return {
+    transformOrigin: `${focus.x}% ${focus.y}%`,
+    transform: `translate(${TARGET.x - focus.x}%, ${TARGET.y - focus.y}%) scale(${zoom})`,
+  };
+}
+
 export function LeadershipTeam() {
   const sectionRef = useRef(null);
   const { motion } = useMotion();
@@ -35,9 +50,25 @@ export function LeadershipTeam() {
 
         <div className="tanvox-about-leadership-team-team-grid">
           {LEADERSHIP_TEAM.map((member) => (
-            <article key={member.initials} className="tanvox-about-leadership-team-member">
-              <div className="tanvox-about-leadership-team-member-photo" style={{ '--a': member.accent }}>
-                <span>{member.initials}</span>
+            <article key={member.name} className="tanvox-about-leadership-team-member">
+              <div
+                className={`tanvox-about-leadership-team-member-photo${
+                  member.photo ? ' tanvox-about-leadership-team-member-photo--image' : ''
+                }`}
+                style={{ '--a': member.accent }}
+              >
+                {member.photo ? (
+                  <img
+                    className="tanvox-about-leadership-team-member-img"
+                    src={member.photo}
+                    alt={`${member.name}, ${member.role}`}
+                    style={photoStyle(member)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span>{member.initials}</span>
+                )}
               </div>
               {member.linkedin && (
                 <a
