@@ -46,7 +46,7 @@
   backdrop-filter: blur(8px);
   font-size: 13px;
   font-weight: 500;
-  color: #cfd3dc;
+  color: var(--red-2);
 }
 .tanvox-about-about-hero-pulse {
   position: relative;

@@ -1,17 +1,14 @@
 /**
- * Content from "Page-wise Content" section 3. Naming rule: Rennto, TXpathwing, Uniflue.
- *
- * TODO(content owner), before launch:
- *  - Confirm every feature list against the live product.
- *  - Add a `status` for Rennto once you know it; add screenshots.
+ * Content from "Page-wise Content" section 3. Naming rule: RennTO, TX-Pathwing, Uniflue.
  */
 export const PRODUCTS = [
   {
     slug: 'rennto',
     name: 'RennTO',
-    image: '/assets/Products/Rennto.jpeg',
+    image: '/assets/Products/RennTO_Rental_App_Showcase.png',
     line: 'Smart rental management for owners and tenants.',
-    searchTitle: 'Rennto: rental and PG management software | Tanvox',
+    site: { label: 'Visit rennto.in', href: 'https://www.rennto.in' },
+    searchTitle: 'RennTO: rental and PG management software | Tanvox',
     searchDescription:
       'A smart rental management platform that connects property owners and tenants for hostels, PGs and commercial spaces.',
     promise: 'Smart rental management that connects property owners and tenants.',
@@ -26,12 +23,12 @@ export const PRODUCTS = [
   },
   {
     slug: 'txpathwing',
-    name: 'TXpathwing',
+    name: 'TX-Pathwing',
     image: '/assets/Products/TXPathwing.jpg',
     line: 'A learning and career ecosystem for courses, training and internships.',
     status: 'Live',
-    site: { label: 'Visit txpathwing.com', href: 'https://txpathwing.com' },
-    searchTitle: 'TXpathwing: learning and career platform | Tanvox',
+    site: { label: 'Visit txpathwing.com', href: 'https://www.txpathwing.com' },
+    searchTitle: 'TX-Pathwing: learning and career platform | Tanvox',
     searchDescription: 'An LMS and LXP ecosystem for courses, training, internships and learner progress, by Tanvox Technologies.',
     promise: 'A connected learning and career ecosystem for institutions, trainers and learners.',
     forWho: [
@@ -49,7 +46,7 @@ export const PRODUCTS = [
     image: '/assets/img/AI_ASSIST.png',
     line: 'Where influencers and brands grow together.',
     status: 'Live',
-    site: { label: 'Visit uniflue.com', href: 'https://uniflue.com' },
+    site: { label: 'Visit uniflue.in', href: 'https://www.uniflue.in' },
     searchTitle: 'Uniflue: influencer and brand marketing platform | Tanvox',
     searchDescription: 'Uniflue connects social media influencers and businesses to run campaigns and grow together.',
     promise: 'Connect influencers and brands for growth that both sides can measure.',

@@ -1,23 +1,54 @@
+.tanvox-home-products-showcase-section {
+  position: relative;
+  padding: clamp(52px, 6vw, 84px) 0;
+  background: var(--bg);
+}
+
+.tanvox-home-products-showcase-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+
+.tanvox-home-products-showcase-head-copy {
+  min-width: 0;
+  flex: 1 1 520px;
+}
+
+.tanvox-home-products-showcase-head-copy .tanvox-pg-lead {
+  margin-top: 12px;
+}
+
+.tanvox-home-products-showcase-head-cta {
+  flex-shrink: 0;
+}
+
+.tanvox-home-products-showcase-em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: transparent;
+  background: linear-gradient(100deg, var(--red-2) 10%, #ff8a7a 50%, var(--red) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  padding-right: 0.06em;
+}
+
 .tanvox-home-products-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 88px);
-  min-height: 500px;
-  padding: clamp(24px, 4vw, 52px);
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 18% 48%, rgba(91, 124, 255, 0.15), transparent 42%),
-    radial-gradient(ellipse at 88% 55%, rgba(227, 38, 59, 0.12), transparent 40%),
-    var(--bg-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  gap: clamp(24px, 4.5vw, 60px);
 }
 
 .tanvox-home-products-showcase-carousel {
   position: relative;
   min-width: 0;
-  height: clamp(390px, 42vw, 520px);
+  height: clamp(300px, 31vw, 380px);
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -34,8 +65,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(220px, 25vw, 320px);
-  height: clamp(320px, 37vw, 440px);
+  width: clamp(185px, 19vw, 248px);
+  height: clamp(255px, 26vw, 336px);
   margin: 0;
   will-change: transform, opacity;
 }
@@ -48,9 +79,9 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 20px;
+  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.36);
   text-align: left;
   cursor: pointer;
 }
@@ -65,6 +96,7 @@
   width: 100%;
   height: 100%;
   background: #fff;
+  overflow: hidden;
 }
 
 .tanvox-home-products-showcase-card-image img {
@@ -75,6 +107,10 @@
   object-fit: contain;
 }
 
+.tanvox-home-products-showcase-card-button[data-product='txpathwing'] .tanvox-home-products-showcase-card-image img {
+  transform: scale(1.24);
+}
+
 .tanvox-home-products-showcase-card-caption {
   position: absolute;
   right: 0;
@@ -83,61 +119,35 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 34px 20px 18px;
+  padding: 30px 18px 14px;
   color: #fff;
-  background: linear-gradient(transparent, rgba(6, 7, 11, 0.82));
-}
-
-.tanvox-home-products-showcase-card-caption span {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  background: linear-gradient(transparent, rgba(6, 7, 11, 0.84));
 }
 
 .tanvox-home-products-showcase-card-caption strong {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
-.tanvox-home-products-showcase-hint {
-  position: absolute;
-  right: 8px;
-  bottom: 2px;
-  left: 8px;
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-align: center;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
 .tanvox-home-products-showcase-details {
   min-width: 0;
-  padding: 12px 0;
+  padding: 6px 0;
 }
 
 .tanvox-home-products-showcase-index {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   color: var(--red-2);
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.14em;
 }
 
-.tanvox-home-products-showcase-index>span:first-child {
-  color: var(--muted);
-}
-
 .tanvox-home-products-showcase-status {
-  margin-left: 12px;
+  margin-left: 0;
   padding: 4px 9px;
   border: 1px solid rgba(74, 222, 128, 0.28);
   border-radius: 999px;
@@ -148,24 +158,24 @@
 
 .tanvox-home-products-showcase-details h3 {
   margin: 0;
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(32px, 4.2vw, 52px);
   font-weight: 650;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
 }
 
 .tanvox-home-products-showcase-promise {
   max-width: 38ch;
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   color: var(--muted);
-  font-size: clamp(16px, 1.4vw, 19px);
-  line-height: 1.65;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
 }
 
 .tanvox-home-products-showcase-features {
   display: grid;
-  gap: 10px;
-  margin: 26px 0 0;
+  gap: 8px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -192,7 +202,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 30px;
+  margin-top: 22px;
   color: var(--text);
   font-size: 14px;
   font-weight: 600;
@@ -211,40 +221,39 @@
 
 @media (max-width: 900px) {
   .tanvox-home-products-showcase {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
     gap: 24px;
-    padding: 28px;
   }
 
   .tanvox-home-products-showcase-card {
-    width: clamp(200px, 30vw, 280px);
+    width: clamp(175px, 26vw, 230px);
+    height: clamp(240px, 34vw, 310px);
   }
 }
 
 @media (max-width: 700px) {
   .tanvox-home-products-showcase {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 18px 14px 28px;
+    gap: 20px;
   }
 
   .tanvox-home-products-showcase-carousel {
-    height: min(105vw, 410px);
-    min-height: 340px;
+    height: min(92vw, 340px);
+    min-height: 280px;
   }
 
   .tanvox-home-products-showcase-card {
-    width: min(65vw, 260px);
-    height: min(88vw, 360px);
-    min-height: 300px;
+    width: min(58vw, 230px);
+    height: min(76vw, 300px);
+    min-height: 250px;
   }
 
   .tanvox-home-products-showcase-details {
-    padding: 4px 8px 8px;
+    padding: 4px 0;
   }
 
   .tanvox-home-products-showcase-details h3 {
-    font-size: clamp(38px, 11vw, 56px);
+    font-size: clamp(32px, 10vw, 46px);
   }
 }
 

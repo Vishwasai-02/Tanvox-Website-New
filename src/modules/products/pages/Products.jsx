@@ -8,7 +8,7 @@ import './Products.css';
 export function Products() {
   usePageMeta(
     'Products by Tanvox: learning, marketing, rental and business platforms',
-    'TXpathwing, Uniflue and Rennto: products built and run by Tanvox Technologies.'
+    'TX-Pathwing, Uniflue and RennTO: products built and run by Tanvox Technologies.'
   );
 
   return (

@@ -63,14 +63,6 @@
   gap: 10px;
 }
 
-.tanvox-products-bento-index {
-  color: var(--red-2);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
 .tanvox-products-bento-tag {
   padding: 4px 10px;
   border-radius: 999px;
@@ -210,6 +202,19 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.tanvox-products-bento-card[data-product='rennto'] .tanvox-products-bento-frame.is-light {
+  padding: 0;
+}
+
+.tanvox-products-bento-card[data-product='rennto'] .tanvox-products-bento-frame.is-light img {
+  object-fit: cover;
+}
+
+.tanvox-products-bento-card[data-product='txpathwing'] .tanvox-products-bento-frame.is-light img {
+  transform: scale(1.32);
+  transform-origin: center;
 }
 
 .tanvox-products-bento-frame.is-dark {

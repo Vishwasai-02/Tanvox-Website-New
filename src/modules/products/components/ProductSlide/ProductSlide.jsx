@@ -1,4 +1,3 @@
-import { SiteLink } from '../../../../components/shared/PageKit/PageKit';
 import './ProductSlide.css';
 
 const CARD_META = {
@@ -31,9 +30,6 @@ export function ProductSlide({ product, index, featured = false }) {
     >
       <div className="tanvox-products-bento-copy">
         <div className="tanvox-products-bento-meta">
-          <span className="tanvox-products-bento-index">
-            Product {String(index + 1).padStart(2, '0')}
-          </span>
           {status ? (
             <span className="tanvox-pg-badge">{status}</span>
           ) : (
@@ -52,8 +48,8 @@ export function ProductSlide({ product, index, featured = false }) {
           </ul>
         )}
 
-        <div className="tanvox-products-bento-actions">
-          {site ? (
+        {site && (
+          <div className="tanvox-products-bento-actions">
             <a
               className="tanvox-products-bento-btn"
               href={site.href}
@@ -62,18 +58,8 @@ export function ProductSlide({ product, index, featured = false }) {
             >
               Visit site <span aria-hidden="true">↗</span>
             </a>
-          ) : (
-            <SiteLink to={`/products/${slug}`} className="tanvox-products-bento-btn">
-              Explore {name} <span aria-hidden="true">↗</span>
-            </SiteLink>
-          )}
-
-          {site && (
-            <SiteLink to={`/products/${slug}`} className="tanvox-products-bento-link">
-              View details <span aria-hidden="true">→</span>
-            </SiteLink>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="tanvox-products-bento-visual">
