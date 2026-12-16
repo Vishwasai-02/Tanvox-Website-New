@@ -81,7 +81,9 @@
 }
 
 .tanvox-about-leadership-team-member-photo {
-  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
   max-width: 100%;
   display: grid;
   place-items: center;
@@ -91,6 +93,19 @@
       transparent 70%
     ),
     var(--surface-2);
+}
+
+.tanvox-about-leadership-team-member-photo--image {
+  background: linear-gradient(180deg, #eef0f4 0%, #dfe3ea 100%);
+}
+
+.tanvox-about-leadership-team-member-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%; /* keeps faces in frame when the photo is cropped */
 }
 
 .tanvox-about-leadership-team-member-photo span {

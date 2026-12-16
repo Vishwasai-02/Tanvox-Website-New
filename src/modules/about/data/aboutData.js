@@ -66,9 +66,12 @@ export const ABOUT_STATS = [
   { count: '24', suffix: '/7', label: 'Support & monitoring' },
 ];
 
+// photo: image path inside /public (for example '/assets/LeadershipTeam/name.png').
+// Leave photo as '' to show the initials circle instead.
 export const LEADERSHIP_TEAM = [
   {
     initials: 'SCVS',
+    photo: '/assets/Leadership/CEO.png',
     name: 'Sare Chinna Venkata Subbaiah',
     role: 'CEO',
     bio: 'Driving strategic vision and technological excellence.',
@@ -77,6 +80,7 @@ export const LEADERSHIP_TEAM = [
   },
   {
     initials: 'VB',
+    photo: 'assets/Leadership/Charri.png',
     name: 'Veera Bangaru',
     role: 'Financial Officer',
     bio: 'Financial expert ensuring sustainable growth.',
@@ -85,6 +89,7 @@ export const LEADERSHIP_TEAM = [
   },
   {
     initials: 'DN',
+    photo: 'assets/Leadership/naveen.png',
     name: 'Dattimola Naveen',
     role: 'Technical Officer',
     bio: 'Technical architect of cutting-edge solutions.',
@@ -93,6 +98,7 @@ export const LEADERSHIP_TEAM = [
   },
   {
     initials: 'KA',
+    photo: 'assets/Leadership/akhil.png',
     name: 'Kalvacherla Akhil',
     role: 'Operations Officer',
     bio: 'Operations expert driving efficiency and growth.',
@@ -101,6 +107,7 @@ export const LEADERSHIP_TEAM = [
   },
   {
     initials: 'MD',
+    photo: 'assets/Leadership/arif.png',
     name: 'Mohammad Arif Pasha',
     role: 'Product Officer',
     bio: 'Leading product strategy and innovation to deliver customer-centric solutions, drive business growth, and build products that create lasting impact.',

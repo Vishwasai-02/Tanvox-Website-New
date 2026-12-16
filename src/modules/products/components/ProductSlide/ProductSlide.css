@@ -213,7 +213,13 @@
 }
 
 .tanvox-products-bento-card[data-product='txpathwing'] .tanvox-products-bento-frame.is-light img {
-  transform: scale(1.32);
+  transform: scale(2.1);
+  transform-origin: center;
+}
+.tanvox-products-bento-card[data-product='uniflue'] .tanvox-products-bento-frame.is-light img,
+.tanvox-products-bento-card[data-product='uniflue'] .tanvox-products-bento-frame img {
+  object-fit: contain;
+  transform: scale(2.4);
   transform-origin: center;
 }
 

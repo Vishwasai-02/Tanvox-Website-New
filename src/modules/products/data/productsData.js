@@ -43,9 +43,9 @@ export const PRODUCTS = [
   {
     slug: 'uniflue',
     name: 'Uniflue',
-    image: '/assets/img/AI_ASSIST.png',
+    image: '/assets/Products/Uniflue.png',
     line: 'Where influencers and brands grow together.',
-    status: 'Live',
+    status: 'comming soon...',
     site: { label: 'Visit uniflue.in', href: 'https://www.uniflue.in' },
     searchTitle: 'Uniflue: influencer and brand marketing platform | Tanvox',
     searchDescription: 'Uniflue connects social media influencers and businesses to run campaigns and grow together.',

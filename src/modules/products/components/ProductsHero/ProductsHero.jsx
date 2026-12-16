@@ -46,7 +46,7 @@ const ORBIT_CARDS = [
     deckRot: 0,
     deckZ: 5,
     type: 'dark-image',
-    image: '/assets/img/AI_ASSIST.png',
+    image: '/assets/Products/Uniflue.png',
     tag: 'Creators × Brands',
     title: 'Uniflue',
     accent: 'red',
