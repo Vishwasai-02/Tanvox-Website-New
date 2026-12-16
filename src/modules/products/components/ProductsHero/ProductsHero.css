@@ -319,3 +319,14 @@
     width: 180px;
   }
 }
+
+/* Uniflue card: enlarge the logo (the source image has a lot of empty space around the icon) */
+.tanvox-products-hero-card--red .tanvox-products-hero-card-media-light,
+.tanvox-products-hero-card--red .tanvox-products-hero-card-media-dark {
+  padding: 0;
+}
+
+.tanvox-products-hero-card--red img {
+  transform: translateY(-6%) scale(1.9);
+  transform-origin: center;
+}
