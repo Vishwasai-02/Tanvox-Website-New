@@ -15,7 +15,7 @@ export function Loader() {
           </div>
           <div className="tanvox-common-loader-pl-center">
             <div className="tanvox-common-loader-pl-logo">
-              <img src="/assets/logo-dark.png" alt="" width="914" height="387" />
+              <img src="/assets/tanvox-logo.png" alt="" width="914" height="387" />
             </div>
           </div>
           <div className="tanvox-common-loader-pl-bottom">
@@ -30,7 +30,7 @@ export function Loader() {
       )}
 
       <div ref={curtainRef} className="tanvox-common-loader-curtain" aria-hidden="true">
-        <img src="/assets/logo-dark.png" alt="" width="914" height="387" />
+        <img src="/assets/tanvox-logo.png" alt="" width="914" height="387" />
       </div>
     </>
   );

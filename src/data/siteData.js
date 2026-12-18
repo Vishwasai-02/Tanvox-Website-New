@@ -11,7 +11,7 @@ export const SITE_META = {
   'https://www.google.com/maps?q=Tanvox+Technologies%2C+3rd+Floor%2C+Plot+No.+305%2C+Ayyappa+Society+Main+Road%2C+SBH+Officers+Colony%2C+Mega+Hills%2C+Madhapur%2C+Hyderabad%2C+Telangana+500081&z=17&output=embed',
 mapLink:
   'https://www.google.com/maps/search/?api=1&query=Tanvox+Technologies%2C+3rd+Floor%2C+Plot+No.+305%2C+Ayyappa+Society+Main+Road%2C+SBH+Officers+Colony%2C+Mega+Hills%2C+Madhapur%2C+Hyderabad%2C+Telangana+500081',
-  logo: '/assets/logo-dark.png',
+  logo: '/assets/tanvox-logo.png',
 };
 
 /**
